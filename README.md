@@ -56,18 +56,6 @@ npx serve .
 
 then open the printed localhost url and start applying.
 
-## ui design notes
-
-the redesigned interface takes visual inspiration from [AdityaKodez/adityaojha](https://github.com/AdityaKodez/adityaojha):
-
-- centered hairline editorial frame with **one border per edge** and dashed section dividers
-- wide-screen interactive dot-grid gutters that light up under the pointer
-- 4x4 ordered bayer dither wave banner and pixel-dithered cv logo
-- tactile layered pill controls in the sticky floating header
-- **dm sans**, **instrument serif**, **geist mono**, and **caveat** margin notes
-- blueprint crosshatch spacers and hover accents on the hud strip
-- paper-cut svg billu mascot and frosted glass overlays synced to both light and dark themes
-
 ## structure
 
 ```text
