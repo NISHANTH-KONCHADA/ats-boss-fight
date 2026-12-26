@@ -1146,20 +1146,22 @@
     <section class="card">
       <div class="card-head">
         <span>Controls</span>
-        <span id="soundTag">SFX on</span>
+        <span id="soundTag">SFX · BGM on</span>
       </div>
       <div class="card-body">
         <div class="ctrl-grid">
           <button type="button" class="ctrl-btn accent" id="pauseBtn">Pause</button>
           <button type="button" class="ctrl-btn" id="dashBtn">Dash</button>
-          <button type="button" class="ctrl-btn" id="soundBtn">Mute</button>
-          <button type="button" class="ctrl-btn" id="restartBtn">Restart</button>
+          <button type="button" class="ctrl-btn" id="soundBtn">SFX on</button>
+          <button type="button" class="ctrl-btn" id="musicBtn">BGM on</button>
         </div>
+        <button type="button" class="ctrl-btn" id="restartBtn" style="width:100%;margin-top:6px">Restart run</button>
         <div class="keys-hint">
           <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd></span>
           <span><kbd>Shift</kbd> dash</span>
           <span><kbd>P</kbd> pause</span>
-          <span><kbd>M</kbd> mute</span>
+          <span><kbd>M</kbd> sfx</span>
+          <span><kbd>B</kbd> music</span>
           <span><kbd>R</kbd> retry</span>
           <span><kbd>T</kbd> theme</span>
         </div>
@@ -1253,7 +1255,7 @@ const els = {
   overlay:$("overlay"), ovKicker:$("ovKicker"), ovTitle:$("ovTitle"), ovText:$("ovText"),
   howto:$("howto"), statGrid:$("statGrid"), start:$("startBtn"), newJd:$("newJdBtn"),
   sideNewJd:$("sideNewJdBtn"), pause:$("pauseBtn"), dashBtn:$("dashBtn"),
-  sound:$("soundBtn"), soundTag:$("soundTag"), restart:$("restartBtn"),
+  sound:$("soundBtn"), music:$("musicBtn"), soundTag:$("soundTag"), restart:$("restartBtn"),
   feed:$("feedList"), nearMissTag:$("nearMissTag"),
   billuCat:$("billuCat"), billuEyes:$("billuEyes"), billuMouth:$("billuMouth"), billuBubble:$("billuBubble")
 };
@@ -1301,10 +1303,10 @@ const BILLU = {
   wave:["Speed perigindi! Ready!"]
 };
 
-/* ============ Rich procedural WebAudio SFX engine ============ */
-let audioCtx = null, soundOn = true;
-function ensureAudio(){
-  if (!soundOn) return null;
+/* ============ Rich procedural WebAudio SFX & funny BGM engine ============ */
+let audioCtx = null, soundOn = true, musicOn = true;
+function ensureAudio(force){
+  if (!soundOn && !force) return null;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
@@ -1370,12 +1372,138 @@ const sfx = {
   lose(){ [340, 310, 270, 190].forEach((f,i)=>tone(f, 0.24, "sawtooth", 0.06, i*0.18, f*0.86)); }
 };
 
+/* Funny dynamic chiptune background music (zero audio files) */
+const bgm = (function(){
+  let timer = null, step = 0, unlocked = false;
+  const N = {
+    _: 0,
+    C3:130.81, D3:146.83, E3:164.81, F3:174.61, G3:196.00, A3:220.00, Bb3:233.08, B3:246.94,
+    C4:261.63, Cs4:277.18, D4:293.66, Eb4:311.13, E4:329.63, F4:349.23, Fs4:369.99, G4:392.00, Gs4:415.30, A4:440.00, Bb4:466.16, B4:493.88,
+    C5:523.25, D5:587.33, Eb5:622.25, E5:659.25, F5:698.46, G5:783.99, A5:880.00
+  };
+  /* Frantic goofy arcade job-hunt theme (32 sixteenth/eighth steps) */
+  const LEAD = [
+    N.E5,N._,N.E5,N.G5, N.E5,N.C5,N.D5,N.Eb5,
+    N.E5,N._,N.G5,N.A5, N.G5,N.E5,N.D5,N._,
+    N.C5,N._,N.E5,N.C5, N.D5,N.Eb5,N.E5,N.G5,
+    N.A5,N.G5,N.E5,N.C5, N.D5,N._,N.B4,N._
+  ];
+  const BASS = [
+    N.C3,N._,N.G3,N._, N.C3,N._,N.E3,N._,
+    N.F3,N._,N.C4,N._, N.G3,N._,N.D3,N._,
+    N.A3,N._,N.E3,N._, N.F3,N._,N.C4,N._,
+    N.G3,N._,N.G3,N.F3, N.E3,N.D3,N.G3,N._
+  ];
+  /* Cheeky "please hold while HR ghosts you" elevator loop */
+  const HOLD = [
+    N.C4,N.E4,N.G4,N.B4, N.A4,N._,N.E4,N._,
+    N.D4,N.F4,N.A4,N.C5, N.B4,N._,N.G4,N._
+  ];
+
+  function playNote(ac, freq, dur, type, vol, pitchScale){
+    if (!freq) return;
+    const t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq * pitchScale, t);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(ac.destination);
+    o.start(t); o.stop(t + dur);
+  }
+  function kick(ac, vol){
+    const t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(145, t);
+    o.frequency.exponentialRampToValueAtTime(42, t + 0.085);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    o.connect(g).connect(ac.destination);
+    o.start(t); o.stop(t + 0.095);
+  }
+  function hat(ac, vol){
+    const t = ac.currentTime;
+    const len = Math.floor(ac.sampleRate * 0.032);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const s = ac.createBufferSource(); s.buffer = buf;
+    const f = ac.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 6200;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+    s.connect(f).connect(g).connect(ac.destination);
+    s.start(t); s.stop(t + 0.032);
+  }
+
+  function stepMs(){
+    if (state !== "playing") return 280; /* sleepy HR hold music */
+    const dBonus = difficulty === "faang" ? 18 : (difficulty === "sde" ? 8 : 0);
+    const urgent = (gameMode === "blitz" && timeLeft <= 10) ? 18 : 0;
+    const bpm = Math.min(190, 134 + (wave - 1) * 7 + dBonus + urgent);
+    const base = (60000 / bpm) / 2; /* eighth-note steps */
+    return slowT > 0 ? base * 1.65 : base;
+  }
+
+  function tick(){
+    if (!musicOn || document.hidden || state === "won" || state === "lost") {
+      timer = setTimeout(tick, 260);
+      return;
+    }
+    const ac = ensureAudio(true);
+    if (!ac || ac.state !== "running") {
+      timer = setTimeout(tick, 260);
+      return;
+    }
+    const pitchScale = slowT > 0 ? 0.78 : (combo >= 5 ? 1.06 : 1);
+    const durSec = stepMs() / 1000;
+
+    if (state === "playing") {
+      const i = step % LEAD.length;
+      const lead = LEAD[i];
+      const bass = BASS[i];
+      if (lead) playNote(ac, lead, durSec * 0.88, combo >= 5 ? "square" : "triangle", 0.022, pitchScale);
+      if (bass) playNote(ac, bass, durSec * 1.05, "square", 0.015, pitchScale);
+      if (i % 4 === 0) kick(ac, 0.048);
+      if (i % 2 === 1) hat(ac, 0.013);
+      if (i % 8 === 4) playNote(ac, 180 * pitchScale, 0.055, "sawtooth", 0.014, 1); /* tiny snare pop */
+    } else {
+      const i = step % HOLD.length;
+      playNote(ac, HOLD[i], durSec * 1.35, "sine", 0.016, 1);
+      if (i % 4 === 0) playNote(ac, i % 8 === 0 ? N.C3 : N.G3, durSec * 2.2, "triangle", 0.011, 1);
+    }
+    step++;
+    timer = setTimeout(tick, stepMs());
+  }
+
+  return {
+    unlock(){
+      ensureAudio(true);
+      if (!unlocked) { unlocked = true; tick(); }
+    },
+    kick(){ if (timer) clearTimeout(timer); step = 0; if (unlocked) tick(); }
+  };
+})();
+
+function updateAudioTag(){
+  els.sound.textContent = soundOn ? "SFX on" : "SFX off";
+  els.music.textContent = musicOn ? "BGM on" : "BGM off";
+  els.soundTag.textContent = (soundOn ? "SFX" : "no SFX") + " · " + (musicOn ? "BGM" : "no BGM");
+}
 function toggleSound(){
   soundOn = !soundOn;
-  els.sound.textContent = soundOn ? "Mute" : "Unmute";
-  els.soundTag.textContent = soundOn ? "SFX on" : "Muted";
+  updateAudioTag();
+}
+function toggleMusic(){
+  musicOn = !musicOn;
+  if (musicOn) bgm.unlock();
+  updateAudioTag();
 }
 els.sound.addEventListener("click", toggleSound);
+els.music.addEventListener("click", toggleMusic);
+window.addEventListener("pointerdown", () => bgm.unlock(), { once: true });
+window.addEventListener("keydown", () => bgm.unlock(), { once: true });
 
 /* ============ Helpers ============ */
 function shuffle(a){ const x=a.slice(); for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; }
@@ -2490,6 +2618,7 @@ window.addEventListener("keydown", e => {
   if ((k === " " || k === "Enter") && state !== "playing") { startGame(); e.preventDefault(); }
   if (k === "p" || k === "P" || k === "Escape") { togglePause(); e.preventDefault(); }
   if (k === "m" || k === "M") { toggleSound(); }
+  if (k === "b" || k === "B") { toggleMusic(); }
   if (k === "t" || k === "T") { toggleTheme(); }
   if (k === "r" || k === "R") { if (state !== "idle") startGame(); }
 });
@@ -2524,7 +2653,7 @@ requestAnimationFrame(frame);
 
 /* Debug/testing hook */
 window.__ATS = {
-  startGame, spawn, spawnLaser, onCatch, generateJD, triggerDash, toggleTheme,
+  startGame, spawn, spawnLaser, onCatch, generateJD, triggerDash, toggleTheme, toggleMusic,
   get state(){ return state; }, get match(){ return match; }, get lives(){ return lives; },
   get score(){ return score; }, get jd(){ return jd; }, get items(){ return items; }, get stats(){ return stats; },
   setMatch(v){ match = v; }, setLives(v){ lives = v; }

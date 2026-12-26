@@ -1,5 +1,7 @@
 # ats boss fight
 
+**play live:** [https://ats-boss-fight.web.app](https://ats-boss-fight.web.app)
+
 you are the resume. the scanner is the boss. billu is your coach.
 
 a fast playable browser game about a 2027 student's off-campus job hunt: postings close, fake referrals bait you, red ats audit lasers lock on, and "1+ yr exp for intern" walls drop from the sky. catch the keywords the job description actually wants, dash past traps, and beat the scanner.
@@ -49,7 +51,8 @@ difficulties:
 | start / resume | `Enter` or `Space` |
 | pause / resume | `P` or `Esc` |
 | restart run | `R` |
-| mute / unmute | `M` |
+| mute / unmute sfx | `M` |
+| toggle background music | `B` |
 | toggle theme | `T` |
 
 ## run it locally
