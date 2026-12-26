@@ -274,50 +274,17 @@
     flex-direction: column;
   }
 
-  /* Sticky floating tactile header */
-  .site-header {
-    position: sticky;
-    top: 10px;
-    z-index: 40;
-    margin-bottom: -44px;
-    height: 44px;
-    padding-inline: 18px;
+  main {
+    flex: 1;
+    min-height: 0;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    pointer-events: none;
+    flex-direction: column;
   }
 
   .header-group {
-    pointer-events: auto;
     display: flex;
     align-items: center;
     gap: 6px;
-  }
-
-  .logo-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-lg);
-    border: 0;
-    background: transparent;
-    padding: 0;
-    transition: transform var(--motion-fast) var(--ease-standard);
-  }
-
-  .logo-btn:hover {
-    transform: translateY(-1px);
-  }
-
-  .header-connector {
-    width: 16px;
-    height: 16px;
-    color: var(--subtle-foreground);
-    opacity: 0.7;
     flex-shrink: 0;
   }
 
@@ -328,7 +295,7 @@
     border: 0;
     background: transparent;
     padding: 0;
-    height: 36px;
+    height: 30px;
     color: var(--foreground);
     text-decoration: none;
     outline-offset: 2px;
@@ -343,11 +310,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 29px;
+    height: 28px;
     gap: 6px;
-    padding-inline: 11px;
+    padding-inline: 10px;
     border-radius: var(--radius-full);
-    font-size: 11.7px;
+    font-size: 11.5px;
     font-weight: 500;
     line-height: 1;
     color: var(--foreground);
@@ -362,20 +329,10 @@
   }
 
   .pill-face.icon-only {
-    width: 29px;
+    width: 28px;
     padding-inline: 0;
     border-radius: var(--radius-md);
     color: var(--muted-foreground);
-  }
-
-  .pill-face.accent {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 10%, var(--background)), color-mix(in srgb, var(--primary) 16%, var(--surface)));
-    color: var(--primary);
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--background) 70%, transparent),
-      inset 0 -1px 0 color-mix(in srgb, var(--primary) 12%, transparent),
-      0 0 0 1px var(--primary-ring),
-      0 1px 2px var(--pill-shadow-sm);
   }
 
   .tactile-pill:hover .pill-face {
@@ -383,26 +340,8 @@
     color: var(--foreground);
   }
 
-  .tactile-pill:hover .pill-face.accent {
-    color: var(--primary);
-  }
-
   .tactile-pill:active .pill-face {
     transform: translateY(0.5px) scale(0.985);
-  }
-
-  .live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--success-solid);
-    box-shadow: 0 0 0 2px var(--success-ring);
-    animation: livePulse 2s ease-in-out infinite;
-  }
-
-  @keyframes livePulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.82); }
   }
 
   /* Icon swap for theme toggle */
@@ -411,49 +350,27 @@
   .dark .theme-icon-sun { display: block; }
   .dark .theme-icon-moon { display: none; }
 
-  /* Full-bleed ordered Bayer dither hero banner */
-  .hero-banner {
-    position: relative;
-    width: 100%;
-    height: 112px;
-    overflow: hidden;
-    background: var(--background);
-  }
-
-  .hero-banner canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-  }
-
-  @media (min-width: 520px) {
-    .hero-banner {
-      height: 128px;
-    }
-  }
-
-  /* Hero intro text block */
+  /* Compact title + description hero */
   .hero-section {
     position: relative;
-    padding: 0 20px 18px;
+    padding: 12px 18px 10px;
+    flex-shrink: 0;
   }
 
-  .hero-meta-row {
+  .hero-top {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px 14px;
-    margin-bottom: 6px;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 3px;
   }
 
   .hero-title {
     margin: 0;
     font-family: var(--font-serif);
-    font-size: clamp(32px, 7.5vw, 42px);
+    font-size: clamp(26px, 6vw, 32px);
     font-weight: 400;
-    line-height: 1.02;
+    line-height: 1.04;
     letter-spacing: -0.015em;
     color: var(--foreground);
   }
@@ -463,42 +380,16 @@
     color: var(--primary);
   }
 
-  .hero-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--border-strong);
-  }
-
-  .hero-meta {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted-foreground);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
   .hero-desc {
     margin: 0;
     color: var(--muted-foreground);
-    font-size: 14px;
-    line-height: 1.5;
-    max-width: 52ch;
+    font-size: 13px;
+    line-height: 1.4;
   }
 
   .hero-desc strong {
     color: var(--foreground);
     font-weight: 500;
-  }
-
-  /* Blueprint hatch spacer (exact pattern from adityaojha) */
-  .blueprint-spacer {
-    height: 14px;
-    border-top: 1px dashed var(--border);
-    background-image:
-      repeating-linear-gradient(45deg, transparent, transparent 10px, var(--hatch-color) 10px, var(--hatch-color) 11px),
-      repeating-linear-gradient(-45deg, transparent, transparent 10px, var(--hatch-color) 10px, var(--hatch-color) 11px);
   }
 
   /* Section headings */
@@ -614,7 +505,10 @@
 
   /* Job Description card area (one border per edge) */
   .jd-body {
-    padding: 14px 20px 16px;
+    padding: 9px 18px 10px;
+    border-top: 1px dashed var(--border);
+    background: var(--muted-20);
+    flex-shrink: 0;
   }
 
   .jd-role-row {
@@ -622,11 +516,11 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 6px 12px;
+    gap: 4px 10px;
   }
 
   .jd-role {
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--foreground);
@@ -634,26 +528,26 @@
 
   .jd-meta {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--muted-foreground);
-    margin-top: 2px;
+    margin-top: 1px;
   }
 
   .skills {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 11px;
+    gap: 5px;
+    margin-top: 7px;
   }
 
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 4px 10px;
+    padding: 2.5px 9px;
     border-radius: var(--radius-full);
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 500;
     color: var(--success);
     background: var(--success-bg);
@@ -675,10 +569,11 @@
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
     background: var(--background);
+    flex-shrink: 0;
   }
 
   .hud-cell {
-    padding: 10px 14px;
+    padding: 7px 14px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -756,10 +651,15 @@
     font-size: 15px;
   }
 
-  /* Game stage area: concentric radius, one ring container */
+  /* Game stage area: concentric radius, scales neatly inside 100dvh */
   .stage-section {
     position: relative;
-    padding: 16px 20px;
+    padding: 10px 18px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .stage-frame {
@@ -767,6 +667,12 @@
     border-radius: var(--radius-2xl);
     background: var(--frame-edge);
     box-shadow: inset 0 0 0 1px var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    max-height: 100%;
+    height: 100%;
   }
 
   .stage {
@@ -775,12 +681,15 @@
     overflow: hidden;
     background: var(--canvas-bg);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 520 / 640;
   }
 
   canvas#game {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     touch-action: none;
     cursor: pointer;
   }
@@ -876,6 +785,7 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     overflow-y: auto;
+    padding: 14px 16px;
   }
 
   .overlay.hidden {
@@ -887,20 +797,20 @@
     align-items: center;
     gap: 6px;
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 500;
     color: var(--muted-foreground);
     background: var(--surface);
-    padding: 4px 10px;
+    padding: 3px 9px;
     border-radius: var(--radius-full);
     box-shadow: inset 0 0 0 1px var(--border);
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
 
   .overlay h2 {
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     font-family: var(--font-serif);
-    font-size: clamp(30px, 7.5vw, 40px);
+    font-size: clamp(24px, 6vw, 34px);
     font-weight: 400;
     line-height: 1.04;
     letter-spacing: -0.015em;
@@ -908,11 +818,11 @@
   }
 
   .overlay p {
-    margin: 0 0 16px;
+    margin: 0 0 10px;
     color: var(--muted-foreground);
-    font-size: 13.5px;
-    line-height: 1.55;
-    max-width: 400px;
+    font-size: 12px;
+    line-height: 1.45;
+    max-width: 390px;
   }
 
   .overlay p strong,
@@ -924,10 +834,10 @@
   .howto {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 6px;
     width: 100%;
-    max-width: 430px;
-    margin: 0 0 14px;
+    max-width: 400px;
+    margin: 0 0 10px;
     text-align: left;
   }
 
@@ -935,9 +845,9 @@
     background: var(--surface-elevated);
     box-shadow: inset 0 0 0 1px var(--border);
     border-radius: var(--radius-lg);
-    padding: 9px 11px;
-    font-size: 12px;
-    line-height: 1.4;
+    padding: 7px 9px;
+    font-size: 11px;
+    line-height: 1.35;
     color: var(--muted-foreground);
   }
 
@@ -1064,18 +974,19 @@
 
   /* Controls & legend rows */
   .controls-bar {
-    padding: 11px 20px;
+    padding: 8px 18px;
     border-top: 1px dashed var(--border);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
   .hint {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--muted-foreground);
     display: flex;
     flex-wrap: wrap;
@@ -1085,9 +996,9 @@
 
   kbd {
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 500;
-    padding: 2px 5px;
+    padding: 1.5px 5px;
     border-radius: 5px;
     background: var(--surface);
     color: var(--foreground);
@@ -1100,32 +1011,35 @@
   }
 
   .legend-row {
-    padding: 10px 20px;
+    padding: 6px 18px;
     border-top: 1px dashed var(--border);
     background: var(--muted-20);
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 16px;
-    font-size: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    font-size: 11px;
     color: var(--muted-foreground);
+    flex-shrink: 0;
   }
 
   .legend-item {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   .legend-item strong {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 500;
     color: var(--foreground);
   }
 
   .dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     display: inline-block;
     flex-shrink: 0;
@@ -1133,16 +1047,23 @@
 
   /* Footer */
   .site-footer {
-    margin-top: auto;
-    padding: 18px 20px 22px;
+    padding: 8px 18px 10px;
     border-top: 1px dashed var(--border);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 16px;
-    font-size: 12px;
+    gap: 6px 14px;
+    font-size: 11px;
     color: var(--muted-foreground);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 560px) and (min-height: 620px) {
+    .site-frame {
+      height: 100dvh;
+      overflow: hidden;
+    }
   }
 
   .site-footer a {
@@ -1189,9 +1110,18 @@
     .statgrid div:nth-child(n+5) { border-bottom: 1px solid var(--border); }
     .statgrid div:nth-child(n+7) { border-bottom: 0; }
     .stage-section {
-      padding: 12px 12px;
+      padding: 10px 12px;
+      flex: none;
     }
-    .hero-section, .jd-body, .section-heading, .controls-bar, .legend-row, .site-footer {
+    .stage-frame {
+      height: auto;
+      width: 100%;
+    }
+    .stage {
+      height: auto;
+      width: 100%;
+    }
+    .hero-section, .jd-body, .controls-bar, .legend-row, .site-footer {
       padding-inline: 14px;
     }
     .billu-cat {
@@ -1233,74 +1163,38 @@
 </div>
 
 <div class="site-frame">
-  <!-- Floating tactile header -->
-  <header class="site-header">
-    <div class="header-group">
-      <button type="button" class="logo-btn" id="logoBtn" aria-label="ATS Boss Fight home">
-        <svg id="brandLogo" viewBox="0 0 40 40" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"></svg>
-      </button>
-      <svg class="header-connector" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="3" cy="4" r="1.2" fill="currentColor" stroke="none"></circle>
-        <path d="M7.5 4H13M3 9v3h5"></path>
-        <circle cx="12.5" cy="12" r="1.2" fill="var(--primary)" stroke="none"></circle>
-      </svg>
-      <span class="tactile-pill" style="cursor:default">
-        <span class="pill-face accent">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>AI JD mode</span>
-        </span>
-      </span>
-    </div>
-
-    <div class="header-group">
-      <button type="button" class="tactile-pill" id="headerNewJdBtn" aria-label="Generate a new job description" title="New JD">
-        <span class="pill-face pill-label-hide-sm">New JD</span>
-        <span class="pill-face icon-only" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
-            <path d="M21 3v5h-5"></path>
-          </svg>
-        </span>
-      </button>
-      <button type="button" class="tactile-pill" id="themeBtn" aria-label="Toggle theme" title="Toggle theme (T)">
-        <span class="pill-face icon-only" aria-hidden="true">
-          <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-          <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-        </span>
-      </button>
-    </div>
-  </header>
-
   <main>
-    <!-- Ordered 4x4 Bayer dither wave banner -->
-    <div class="hero-banner" aria-hidden="true">
-      <canvas id="heroDither"></canvas>
-    </div>
-
-    <!-- Hero -->
+    <!-- Compact title & description -->
     <section class="hero-section">
-      <div class="hero-meta-row">
+      <div class="hero-top">
         <h1 class="hero-title">ATS <em>Boss Fight</em></h1>
-        <span class="hero-dot" aria-hidden="true"></span>
-        <span class="hero-meta">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-          Larpathon · 2027 hunt
-        </span>
+        <div class="header-group">
+          <button type="button" class="tactile-pill" id="headerNewJdBtn" aria-label="Generate a new job description" title="New JD">
+            <span class="pill-face pill-label-hide-sm">New JD</span>
+            <span class="pill-face icon-only" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
+                <path d="M21 3v5h-5"></path>
+              </svg>
+            </span>
+          </button>
+          <button type="button" class="tactile-pill" id="themeBtn" aria-label="Toggle theme" title="Toggle theme (T)">
+            <span class="pill-face icon-only" aria-hidden="true">
+              <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+              <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
       </div>
       <p class="hero-desc">
         You are the resume. The scanner is the boss. <strong>Billu</strong> is your coach. Catch the JD keywords, dodge rejection traps, hit 90% match.
       </p>
     </section>
-
-    <div class="blueprint-spacer" aria-hidden="true"></div>
 
     <!-- Job description section -->
     <section class="section-block" aria-label="Generated job description">
@@ -1311,10 +1205,6 @@ these skills</span>
           <path d="M12 4C8 22 24 41 59 38M50 30C53 34 57 37 61 38C57 40 53 42 49 46"></path>
         </svg>
       </aside>
-      <div class="section-heading">
-        <h2>Job description</h2>
-        <span class="section-kicker">This run</span>
-      </div>
       <div class="jd-body">
         <div class="jd-role-row">
           <div class="jd-role" id="jdRole">Software Engineer Intern</div>
@@ -1452,47 +1342,8 @@ function isDark(){ return rootEl.classList.contains("dark"); }
 function toggleTheme(){
   rootEl.classList.toggle("dark");
   try { localStorage.setItem("atsTheme", isDark() ? "dark" : "light"); } catch (e) {}
-  if (window.__heroDitherRedraw) window.__heroDitherRedraw();
 }
 document.getElementById("themeBtn").addEventListener("click", toggleTheme);
-
-/* ============ Dithered CV mark (4x4 Bayer pixel SVG) ============ */
-(function buildBrandLogo(){
-  const svg = document.getElementById("brandLogo");
-  if (!svg) return;
-  const DITHER = [0,8,2,10, 12,4,14,6, 3,11,1,9, 15,7,13,5];
-  const PALETTE = ["deep","ocean","light","cloud"];
-  const paths = PALETTE.map(()=>"");
-  function insideSheet(x, y){
-    return x >= 9 && x < 31 && y >= 5 && y < 35 && !(x >= 24 && y < 12 && (x - 24) + (12 - y) > 7);
-  }
-  function isHeaderLine(x, y){ return x >= 13 && x < 23 && y >= 11 && y < 14; }
-  function isBodyLine(x, y){ return (x >= 13 && x < 27 && ((y >= 17 && y < 19) || (y >= 22 && y < 24))) || (x >= 13 && x < 23 && y >= 27 && y < 29); }
-  for (let y = 0; y < 40; y++){
-    for (let x = 0; x < 40; x++){
-      const front = insideSheet(x, y);
-      const side = insideSheet(x - 2, y - 2);
-      if (!front && !side) continue;
-      const th = (DITHER[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
-      const light = 1 - (x / 40 * 0.6 + y / 40 * 0.4);
-      let shade;
-      if (front && (isHeaderLine(x, y) || isBodyLine(x, y))) {
-        shade = isHeaderLine(x, y) ? 1 : 0;
-      } else if (front) {
-        shade = Math.min(3, Math.max(2, Math.floor(1.5 + light * 1.4 + th * 0.8)));
-      } else {
-        shade = th > 0.72 ? 1 : 0;
-      }
-      paths[shade] += "M" + x + " " + y + "h1v1h-1z";
-    }
-  }
-  PALETTE.forEach((name, idx)=>{
-    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    p.setAttribute("d", paths[idx]);
-    p.setAttribute("fill", "rgb(var(--earth-" + name + "))");
-    svg.appendChild(p);
-  });
-})();
 
 /* ============ Interactive gutter dots (wide screens) ============ */
 (function initGutters(){
@@ -1543,163 +1394,6 @@ document.getElementById("themeBtn").addEventListener("click", toggleTheme);
   }
   sync();
   mq.addEventListener("change", sync);
-})();
-
-/* ============ Ordered 4x4 Bayer dither wave hero banner ============ */
-(function initHeroDither(){
-  const canvas = document.getElementById("heroDither");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  const BAYER = [0,8,2,10, 12,4,14,6, 3,11,1,9, 15,7,13,5].map(v => (v + 0.5) / 16);
-  const PX = 3;
-  const isLE = (()=>{ const b = new ArrayBuffer(4); new Uint32Array(b)[0] = 0x11223344; return new Uint8Array(b)[0] === 0x44; })();
-  const pack = ([r,g,b]) => isLE ? ((255<<24)|(b<<16)|(g<<8)|r)>>>0 : ((r<<24)|(g<<16)|(b<<8)|255)>>>0;
-
-  const LIGHT_PAL = new Uint32Array([
-    pack([30,39,54]), pack([19,54,103]), pack([35,112,190]), pack([142,196,232]), pack([216,118,82])
-  ]);
-  const DARK_PAL = new Uint32Array([
-    pack([28,42,66]), pack([38,88,156]), pack([84,156,232]), pack([184,224,250]), pack([235,148,104])
-  ]);
-
-  const hash1 = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
-  const hash2 = (x,y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
-  const smooth = t => t * t * (3 - 2 * t);
-  const noise1 = x => { const i = Math.floor(x), f = smooth(x - i); return hash1(i) + (hash1(i+1) - hash1(i)) * f; };
-  const ridge1 = x => { const n = 1 - Math.abs(noise1(x) * 2 - 1); return n * n * n; };
-  const noise2 = (x,y) => {
-    const ix = Math.floor(x), iy = Math.floor(y), fx = smooth(x - ix), fy = smooth(y - iy);
-    const a = hash2(ix,iy), b = hash2(ix+1,iy), c = hash2(ix,iy+1), d = hash2(ix+1,iy+1);
-    return a + (b-a)*fx + (c-a)*fy + (a-b-c+d)*fx*fy;
-  };
-
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let cols = 0, rows = 0, img = null, buf = null;
-  let elapsed = 0, appear = reduced.matches ? 0.65 : 0, last = 0, pointerX = -1, pointerStr = 0, raf = 0;
-
-  function resize(){
-    const rect = canvas.getBoundingClientRect();
-    const nc = Math.max(1, Math.ceil(rect.width / PX));
-    const nr = Math.max(1, Math.ceil(rect.height / PX));
-    if (nc === cols && nr === rows && img) return;
-    cols = nc; rows = nr;
-    canvas.width = cols; canvas.height = rows;
-    img = ctx.createImageData(cols, rows);
-    buf = new Uint32Array(img.data.buffer);
-  }
-
-  function draw(t){
-    if (!buf || cols < 2 || rows < 2) return;
-    buf.fill(0);
-    const pal = isDark() ? DARK_PAL : LIGHT_PAL;
-    const time = t + 14.2;
-    const ap = Math.min(1, appear / 0.65);
-    const apEase = 1 - Math.pow(1 - ap, 3);
-    const revealFloor = 0.14 + apEase * 0.86;
-
-    for (let c = 0; c < cols; c++){
-      const nx = c / (cols - 1);
-      const macro = noise1(nx * 3.1 + time * 0.055);
-      const valley = Math.pow(noise1(nx * 5.6 - time * 0.042 + 19.3), 1.75);
-      const pSpike = ridge1(nx * 8.2 + time * 0.08 + 4.7);
-      const sSpike = ridge1(nx * 19.4 - time * 0.1 + 31.2);
-      const grit = (noise1(nx * 44 + time * 0.13 + 7.1) - 0.5) * 0.095;
-      let edgeFrac = 0.56 + (macro - 0.5) * 0.28 - valley * 0.28 + pSpike * 0.26 + sSpike * 0.15 + grit;
-      let pBoost = 0;
-      if (pointerStr > 0.01){
-        const dx = nx - pointerX;
-        const inf = Math.exp(-(dx * dx) / 0.02);
-        edgeFrac += (ridge1(nx * 14 - time * 0.35 + 2.3) - 0.35) * 0.16 * inf * pointerStr;
-        pBoost = inf * pointerStr * 0.26;
-      }
-      const edgeRow = Math.max(0.14, Math.min(0.92, edgeFrac)) * rows;
-      const spike = Math.min(1, pSpike * 0.85 + sSpike * 0.6 + pBoost);
-      const scatter = 4.2 + spike * 4.8;
-      const maxR = Math.min(rows - 1, Math.ceil(edgeRow + scatter));
-      const jit = (noise1(nx * 14 + 3.7) - 0.5) * 0.22;
-
-      for (let r = 0; r <= maxR; r++){
-        const ny = r / (rows - 1);
-        const mask = ap >= 1 ? 1 : Math.max(0, Math.min(1, (revealFloor * 1.28 - ny * 0.95 + jit) * 2.4));
-        if (mask <= 0) continue;
-
-        const vb = noise2(nx * 7.2 + time * 0.048, ny * 3.6 - time * 0.032);
-        const vf = noise2(nx * 17.5 - time * 0.065 + 11.4, ny * 8.2 + time * 0.04);
-        const pocket = vb * 0.66 + vf * 0.34;
-        const bayer = BAYER[(r & 3) * 4 + (c & 3)];
-
-        /* Soft clearing around top-left header logo */
-        let logoCut = 0;
-        const xPx = (c + 0.5) * PX, yPx = (r + 0.5) * PX;
-        if (xPx < 92 && yPx < 66){
-          const dx = (xPx - 36) / 36, dy = (yPx - 30) / 28;
-          const d2 = dx * dx + dy * dy + (vf - 0.5) * 0.25;
-          if (d2 < 1.25) logoCut = Math.pow(1 - d2 / 1.25, 1.35) * 1.1;
-        }
-
-        const dist = r - edgeRow;
-        let lit = false, prog = 1;
-        if (dist <= 0){
-          prog = Math.max(0, Math.min(1, r / Math.max(1, edgeRow)));
-          const topAnchor = ny < 0.38 ? (1 - ny / 0.38) * 0.24 : 0;
-          const density = Math.max(0, Math.min(0.95,
-            0.25 + (1 - prog) * 0.33 + spike * 0.32 * prog - valley * 0.14 + topAnchor + (vf - 0.5) * 0.34
-            - (pocket < 0.42 ? (0.42 - pocket) * 2.0 : 0) - logoCut
-          )) * mask;
-          lit = density > bayer;
-        } else {
-          const fade = Math.max(0, 1 - dist / scatter);
-          lit = (fade * fade * (0.45 + spike * 0.4) * mask) > bayer;
-        }
-        if (!lit) continue;
-
-        const cBayer = BAYER[((r + 2) & 3) * 4 + (c & 3)];
-        let colIdx = 1;
-        if (spike > 0.62 && prog > 0.62 && cBayer < (spike - 0.5) * 1.45) {
-          colIdx = 4; /* warm terracotta accent on sharp peaks */
-        } else {
-          const tone = (1 - prog) * 0.55 + vf * 0.45;
-          if (tone < 0.26) colIdx = 0;
-          else if (tone < 0.56) colIdx = 1;
-          else if (tone < 0.82) colIdx = 2;
-          else colIdx = 3;
-        }
-        buf[r * cols + c] = pal[colIdx];
-      }
-    }
-    ctx.putImageData(img, 0, 0);
-  }
-
-  function tick(ts){
-    if (document.hidden){ raf = requestAnimationFrame(tick); return; }
-    const dt = Math.min(0.05, last ? (ts - last) / 1000 : 0.016);
-    last = ts;
-    elapsed += dt;
-    if (appear < 0.65) appear = Math.min(0.65, appear + dt);
-    if (pointerStr > 0) pointerStr = Math.max(0, pointerStr - dt * 1.2);
-    if (!reduced.matches) {
-      draw(elapsed);
-      raf = requestAnimationFrame(tick);
-    } else {
-      draw(0);
-    }
-  }
-
-  canvas.parentElement.addEventListener("pointermove", e => {
-    if (reduced.matches) return;
-    const r = canvas.getBoundingClientRect();
-    pointerX = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    pointerStr = 1;
-  });
-  canvas.parentElement.addEventListener("pointerleave", () => { pointerX = -1; });
-  window.addEventListener("resize", ()=>{ resize(); draw(elapsed); });
-  window.__heroDitherRedraw = () => draw(elapsed);
-
-  resize();
-  draw(0);
-  if (!reduced.matches) raf = requestAnimationFrame(tick);
 })();
 
 /* ============ ATS Boss Fight game engine ============ */
@@ -1947,10 +1641,6 @@ els.start.addEventListener("click", startGame);
 els.pause.addEventListener("click", togglePause);
 els.newJd.addEventListener("click", triggerNewJd);
 els.headerNewJd.addEventListener("click", triggerNewJd);
-$("logoBtn").addEventListener("click", () => {
-  if (state === "playing") pauseGame();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
 
 /* ---- Spawning & difficulty waves ---- */
 function spawnInterval(){ return Math.max(0.42, 0.95 - (wave - 1) * 0.11); }

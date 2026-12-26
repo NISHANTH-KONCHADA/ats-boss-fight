@@ -24,7 +24,6 @@ miss a green jd keyword and you lose 2% match. chain 3 or more jd hits in a row 
 - **built-in jd generator**: randomized roles and skill sets with live checklist tracking
 - **billu mascot**: paper-cut svg cat coach with reactive moods and telugu-english commentary
 - **light & dark theme**: instant toggle with `localStorage` persistence and `prefers-color-scheme` support
-- **ordered bayer dither wave**: animated 4x4 bayer hero banner with pointer ripple and reduced-motion support
 - **sound effects**: lightweight WebAudio synth bleeps with no audio assets required
 - **high score tracking**: saves your best match percentage locally in the browser
 - **responsive controls**: keyboard, mouse, and mobile drag all work out of the box
@@ -60,7 +59,7 @@ then open the printed localhost url and start applying.
 
 ```text
 ats-boss-fight/
-  index.html    full game engine, audio, dither banner, and ui styles
+  index.html    full game engine, audio, and ui styles
   README.md     project overview, controls, and design notes
 ```
 
