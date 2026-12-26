@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ATS Boss Fight: Skills over filters</title>
-<meta name="description" content="You are the resume. The scanner is the boss. A playable game about a 2027 student's real off-campus job hunt: catch the JD keywords, dodge rejection traps, beat the ATS.">
+<meta name="description" content="You are the resume. The scanner is the boss. Dodge traps, laser audits, and fake referrals. Catch JD keywords, hit your target match, unlock the interview.">
 <meta property="og:title" content="ATS Boss Fight: Skills over filters">
-<meta property="og:description" content="Catch the keywords this JD actually wants, dodge posting closed and fake email traps, hit 90% match. Built for Larpathon.">
+<meta property="og:description" content="Catch JD keywords, dash past ATS audit lasers, dodge fake emails, survive FAANG Nightmare mode.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' shape-rendering='crispEdges'%3E%3Crect width='40' height='40' rx='8' fill='%23133667'/%3E%3Crect x='10' y='7' width='20' height='26' rx='2' fill='%23f6fbff'/%3E%3Crect x='14' y='12' width='9' height='3' fill='%232370be'/%3E%3Crect x='14' y='18' width='12' height='2' fill='%23133667'/%3E%3Crect x='14' y='23' width='10' height='2' fill='%23133667'/%3E%3Crect x='14' y='28' width='12' height='2' fill='%23d87652'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>
 (function(){
   try {
@@ -27,37 +27,32 @@
 </script>
 <style>
   :root {
-    --frame-max-w: 40rem;
-    --radius: 0.45rem;
-    --radius-sm: calc(var(--radius) - 2px);
-    --radius-md: var(--radius);
-    --radius-lg: calc(var(--radius) + 4px);
-    --radius-xl: calc(var(--radius) + 8px);
-    --radius-2xl: calc(var(--radius) + 12px);
+    --radius: 0.5rem;
+    --radius-sm: 0.35rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
     --radius-full: 9999px;
 
-    --motion-fast: 160ms;
+    --motion-fast: 150ms;
     --motion-base: 220ms;
-    --motion-slow: 300ms;
-    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* Semantic light palette inspired by AdityaKodez/adityaojha */
+    /* Crisp light theme */
     --background: #ffffff;
     --surface: #f7f7f8;
     --surface-elevated: #ffffff;
-    --muted: #f4f4f5;
-    --muted-20: rgba(244, 244, 245, 0.55);
-    --foreground: #171717;
-    --muted-foreground: #666666;
-    --subtle-foreground: #8a8a8e;
-    --border: #e5e5e7;
-    --border-strong: #d4d4d8;
-    --ring: rgba(23, 23, 23, 0.16);
+    --muted: #f2f2f4;
+    --muted-20: rgba(242, 242, 244, 0.65);
+    --foreground: #141416;
+    --muted-foreground: #62626b;
+    --subtle-foreground: #8a8a93;
+    --border: #e4e4e7;
+    --border-strong: #cfcfd5;
 
     --primary: #1d4ed8;
     --primary-soft: rgba(29, 78, 216, 0.09);
-    --primary-ring: rgba(29, 78, 216, 0.24);
-    --primary-foreground: #ffffff;
+    --primary-ring: rgba(29, 78, 216, 0.25);
 
     --success: #15803d;
     --success-bg: #f0fdf4;
@@ -68,59 +63,47 @@
     --destructive-bg: #fef2f2;
     --destructive-ring: rgba(220, 38, 38, 0.28);
 
-    --amber: #d97706;
+    --amber: #b45309;
     --amber-bg: #fffbeb;
-    --amber-ring: rgba(217, 119, 6, 0.32);
+    --amber-ring: rgba(217, 119, 6, 0.34);
+    --amber-solid: #d97706;
 
-    --gold: #b45309;
-    --terracotta: #d87652;
+    --cyan: #0369a1;
+    --cyan-bg: #f0f9ff;
+    --cyan-ring: rgba(3, 105, 161, 0.28);
 
-    /* Footer / Logo dither blue palette */
-    --earth-deep: 19 54 103;
+    --violet: #6d28d9;
+    --violet-bg: #f5f3ff;
+    --violet-ring: rgba(109, 40, 217, 0.26);
+
     --earth-ocean: 35 112 190;
-    --earth-light: 142 196 232;
-    --earth-cloud: 240 247 255;
-
-    /* Tactile pill surface tokens */
-    --pill-top: #ffffff;
-    --pill-bottom: #f1f1f3;
-    --pill-highlight: rgba(255, 255, 255, 0.9);
-    --pill-lip: rgba(0, 0, 0, 0.06);
-    --pill-ring: rgba(0, 0, 0, 0.11);
-    --pill-shadow-sm: rgba(0, 0, 0, 0.06);
-    --pill-shadow-lg: rgba(0, 0, 0, 0.07);
-
-    /* Overlay & hatch */
-    --overlay-bg: rgba(255, 255, 255, 0.84);
-    --hatch-color: rgba(0, 0, 0, 0.028);
-    --gutter-dot: rgba(102, 102, 102, 0.24);
-    --gutter-dot-lit: rgba(29, 78, 216, 0.72);
+    --overlay-bg: rgba(255, 255, 255, 0.86);
+    --hatch-color: rgba(0, 0, 0, 0.025);
+    --gutter-dot: rgba(100, 100, 110, 0.22);
+    --gutter-dot-lit: rgba(29, 78, 216, 0.65);
     --canvas-bg: #fbfcfd;
     --frame-edge: #ececef;
 
     --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --font-hand: "Caveat", cursive;
   }
 
   .dark {
-    --background: #141414;
-    --surface: #1b1b1d;
-    --surface-elevated: #202023;
-    --muted: #222225;
-    --muted-20: rgba(34, 34, 37, 0.45);
-    --foreground: #f5f5f5;
+    --background: #111113;
+    --surface: #18181b;
+    --surface-elevated: #1f1f23;
+    --muted: #222227;
+    --muted-20: rgba(34, 34, 39, 0.5);
+    --foreground: #f5f5f7;
     --muted-foreground: #a1a1aa;
     --subtle-foreground: #71717a;
-    --border: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.095);
     --border-strong: rgba(255, 255, 255, 0.16);
-    --ring: rgba(255, 255, 255, 0.2);
 
     --primary: #60a5fa;
     --primary-soft: rgba(96, 165, 250, 0.14);
     --primary-ring: rgba(96, 165, 250, 0.3);
-    --primary-foreground: #0f172a;
 
     --success: #34d399;
     --success-bg: rgba(16, 185, 129, 0.12);
@@ -129,34 +112,28 @@
 
     --destructive: #f87171;
     --destructive-bg: rgba(248, 113, 113, 0.12);
-    --destructive-ring: rgba(248, 113, 113, 0.3);
+    --destructive-ring: rgba(248, 113, 113, 0.32);
 
-    --amber: #fbbf24;
+    --amber: #fcd34d;
     --amber-bg: rgba(251, 191, 36, 0.12);
     --amber-ring: rgba(251, 191, 36, 0.32);
+    --amber-solid: #f59e0b;
 
-    --gold: #fcd34d;
-    --terracotta: #eb9468;
+    --cyan: #38bdf8;
+    --cyan-bg: rgba(56, 189, 248, 0.12);
+    --cyan-ring: rgba(56, 189, 248, 0.3);
 
-    --earth-deep: 38 88 156;
+    --violet: #a78bfa;
+    --violet-bg: rgba(167, 139, 250, 0.12);
+    --violet-ring: rgba(167, 139, 250, 0.3);
+
     --earth-ocean: 84 156 232;
-    --earth-light: 184 224 250;
-    --earth-cloud: 245 250 255;
-
-    --pill-top: #28282c;
-    --pill-bottom: #1e1e21;
-    --pill-highlight: rgba(255, 255, 255, 0.1);
-    --pill-lip: rgba(0, 0, 0, 0.45);
-    --pill-ring: rgba(255, 255, 255, 0.12);
-    --pill-shadow-sm: rgba(0, 0, 0, 0.55);
-    --pill-shadow-lg: rgba(0, 0, 0, 0.4);
-
-    --overlay-bg: rgba(20, 20, 20, 0.82);
-    --hatch-color: rgba(255, 255, 255, 0.025);
-    --gutter-dot: rgba(161, 161, 170, 0.22);
-    --gutter-dot-lit: rgba(96, 165, 250, 0.78);
-    --canvas-bg: #101114;
-    --frame-edge: #1a1a1c;
+    --overlay-bg: rgba(17, 17, 19, 0.84);
+    --hatch-color: rgba(255, 255, 255, 0.022);
+    --gutter-dot: rgba(161, 161, 170, 0.18);
+    --gutter-dot-lit: rgba(96, 165, 250, 0.72);
+    --canvas-bg: #0c0d10;
+    --frame-edge: #17171b;
   }
 
   * {
@@ -171,16 +148,15 @@
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    transition: background-color var(--motion-base) var(--ease-standard), color var(--motion-base) var(--ease-standard);
+    transition: background-color var(--motion-base) var(--ease), color var(--motion-base) var(--ease);
   }
 
   ::selection {
     background: var(--primary);
-    color: var(--primary-foreground);
+    color: #fff;
   }
 
   button {
@@ -188,491 +164,291 @@
     cursor: pointer;
   }
 
-  /* Interactive dot-grid frame gutters on wide viewports */
-  .frame-gutters {
-    display: none;
-    pointer-events: none;
+  /* Subtle background dot texture */
+  body::before {
+    content: "";
     position: fixed;
     inset: 0;
     z-index: 0;
-    overflow: hidden;
-    user-select: none;
-  }
-
-  .frame-gutters-inner {
-    position: relative;
-    margin: 0 auto;
-    height: 100%;
-    width: 100%;
-    max-width: var(--frame-max-w);
-  }
-
-  .gutter-band {
-    position: absolute;
-    inset-block: 0;
-    width: 12rem;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, black 6rem, black calc(100% - 6rem), transparent);
-    mask-image: linear-gradient(to bottom, transparent, black 6rem, black calc(100% - 6rem), transparent);
-  }
-
-  .gutter-band.left {
-    right: 100%;
-  }
-
-  .gutter-band.right {
-    left: 100%;
-  }
-
-  .gutter-fade-left {
-    position: absolute;
-    inset: 0;
-    -webkit-mask-image: linear-gradient(to left, black, transparent 78%);
-    mask-image: linear-gradient(to left, black, transparent 78%);
-  }
-
-  .gutter-fade-right {
-    position: absolute;
-    inset: 0;
-    -webkit-mask-image: linear-gradient(to right, black, transparent 78%);
-    mask-image: linear-gradient(to right, black, transparent 78%);
-  }
-
-  .gutter-dots {
-    position: absolute;
-    inset: 0;
+    pointer-events: none;
     background-image: radial-gradient(var(--gutter-dot) 1px, transparent 1px);
-    background-size: 14px 14px;
+    background-size: 18px 18px;
+    opacity: 0.55;
   }
 
-  .gutter-dots-lit {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(var(--gutter-dot-lit) 1px, transparent 1px);
-    background-size: 14px 14px;
-    opacity: var(--gutter-lit, 0);
-    -webkit-mask-image: radial-gradient(circle 7.5rem at var(--gutter-x, -50%) var(--gutter-y, -50%), black, transparent 70%);
-    mask-image: radial-gradient(circle 7.5rem at var(--gutter-x, -50%) var(--gutter-y, -50%), black, transparent 70%);
-    transition: opacity var(--motion-slow) var(--ease-standard);
+  /* Full-viewport 3-column workspace */
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 278px minmax(340px, 1fr) 278px;
+    gap: 14px;
+    align-items: stretch;
+    min-height: 100dvh;
   }
 
-  @media (min-width: 68rem) {
-    .frame-gutters {
-      display: block;
+  @media (min-width: 980px) and (min-height: 620px) {
+    .app-shell {
+      height: 100dvh;
+      overflow: hidden;
     }
   }
 
-  /* Centered editorial frame (one border per edge) */
-  .site-frame {
-    position: relative;
-    z-index: 1;
-    max-width: var(--frame-max-w);
-    margin: 0 auto;
-    min-height: 100dvh;
-    background: var(--background);
-    border-inline: 1px solid var(--border);
+  /* Side panels */
+  .side-col {
     display: flex;
     flex-direction: column;
-  }
-
-  main {
-    flex: 1;
+    gap: 10px;
     min-height: 0;
-    display: flex;
-    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: none;
   }
+  .side-col::-webkit-scrollbar { display: none; }
 
-  .header-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  .card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
     flex-shrink: 0;
   }
 
-  .tactile-pill {
-    display: inline-flex;
+  .card-head {
+    display: flex;
     align-items: center;
-    gap: 3px;
-    border: 0;
-    background: transparent;
-    padding: 0;
-    height: 30px;
-    color: var(--foreground);
-    text-decoration: none;
-    outline-offset: 2px;
-  }
-
-  .tactile-pill:focus-visible {
-    outline: 2px solid var(--primary);
-    border-radius: var(--radius-lg);
-  }
-
-  .pill-face {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 28px;
-    gap: 6px;
-    padding-inline: 10px;
-    border-radius: var(--radius-full);
-    font-size: 11.5px;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    border-bottom: 1px dashed var(--border);
+    background: var(--muted-20);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
     font-weight: 500;
-    line-height: 1;
-    color: var(--foreground);
-    background: linear-gradient(180deg, var(--pill-top), var(--pill-bottom));
-    box-shadow:
-      inset 0 1px 0 var(--pill-highlight),
-      inset 0 -1px 0 var(--pill-lip),
-      0 0 0 1px var(--pill-ring),
-      0 1px 2px var(--pill-shadow-sm),
-      0 4px 10px -4px var(--pill-shadow-lg);
-    transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
-  }
-
-  .pill-face.icon-only {
-    width: 28px;
-    padding-inline: 0;
-    border-radius: var(--radius-md);
     color: var(--muted-foreground);
   }
 
-  .tactile-pill:hover .pill-face {
-    transform: translateY(-0.5px);
+  .card-body {
+    padding: 11px 12px;
+  }
+
+  /* Title card */
+  .brand-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
     color: var(--foreground);
   }
-
-  .tactile-pill:active .pill-face {
-    transform: translateY(0.5px) scale(0.985);
+  .brand-title em {
+    font-style: italic;
+    color: var(--primary);
+  }
+  .brand-desc {
+    margin: 5px 0 0;
+    font-size: 12.5px;
+    color: var(--muted-foreground);
+    line-height: 1.4;
+  }
+  .brand-desc strong {
+    color: var(--foreground);
+    font-weight: 600;
   }
 
-  /* Icon swap for theme toggle */
+  .title-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    border: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--muted-foreground);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease);
+  }
+  .icon-btn:hover {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+  .icon-btn:active { transform: scale(0.95); }
+
   .theme-icon-sun { display: none; }
   .theme-icon-moon { display: block; }
   .dark .theme-icon-sun { display: block; }
   .dark .theme-icon-moon { display: none; }
 
-  /* Compact title + description hero */
-  .hero-section {
-    position: relative;
-    padding: 12px 18px 10px;
-    flex-shrink: 0;
-  }
-
-  .hero-top {
+  /* Segmented selectors (difficulty & mode) */
+  .seg-group {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 3px;
-  }
-
-  .hero-title {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: clamp(26px, 6vw, 32px);
-    font-weight: 400;
-    line-height: 1.04;
-    letter-spacing: -0.015em;
-    color: var(--foreground);
-  }
-
-  .hero-title em {
-    font-style: italic;
-    color: var(--primary);
-  }
-
-  .hero-desc {
-    margin: 0;
-    color: var(--muted-foreground);
-    font-size: 13px;
-    line-height: 1.4;
-  }
-
-  .hero-desc strong {
-    color: var(--foreground);
-    font-weight: 500;
-  }
-
-  /* Section headings */
-  .section-block {
-    position: relative;
-  }
-
-  .section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 8px 20px;
-    border-top: 1px dashed var(--border);
-    border-bottom: 1px dashed var(--border);
-    background: var(--muted-20);
-  }
-
-  .section-heading h2 {
-    margin: 0;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--foreground);
-  }
-
-  .section-kicker {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted-foreground);
-  }
-
-  .inline-action {
-    border: 0;
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    padding: 4px 10px;
-    border-radius: var(--radius-full);
-    box-shadow: 0 0 0 1px var(--border-strong);
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: background-color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard);
-  }
-
-  .inline-action:hover {
-    background: var(--muted);
-    transform: translateY(-0.5px);
-  }
-
-  .inline-action:active {
-    transform: scale(0.98);
-  }
-
-  /* Margin handwritten side notes (Caveat, visible on wide screens) */
-  .side-note {
-    display: none;
-    position: absolute;
-    top: 12px;
-    width: 8.5rem;
     flex-direction: column;
-    gap: 2px;
-    color: var(--muted-foreground);
-    font-family: var(--font-hand);
-    font-size: 1.35rem;
+    gap: 8px;
+  }
+  .seg-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
     font-weight: 500;
-    line-height: 1.05;
-    text-align: center;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .side-note.left {
-    right: calc(100% + 1.5rem);
-  }
-
-  .side-note.right {
-    left: calc(100% + 1.5rem);
-  }
-
-  .side-note .note-text {
-    white-space: pre-line;
-    transform: rotate(-4deg);
-  }
-
-  .side-note.right .note-text {
-    transform: rotate(4deg);
-  }
-
-  .side-note svg {
-    width: 62px;
-    height: 44px;
-    opacity: 0.72;
-  }
-
-  .side-note.left svg {
-    align-self: flex-end;
-  }
-
-  .side-note.right svg {
-    align-self: flex-start;
-    transform: scaleX(-1);
-  }
-
-  @media (min-width: 72rem) {
-    .side-note {
-      display: flex;
-    }
-  }
-
-  /* Job Description card area (one border per edge) */
-  .jd-body {
-    padding: 9px 18px 10px;
-    border-top: 1px dashed var(--border);
-    background: var(--muted-20);
-    flex-shrink: 0;
-  }
-
-  .jd-role-row {
+    color: var(--subtle-foreground);
+    margin-bottom: 4px;
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
     justify-content: space-between;
-    gap: 4px 10px;
+  }
+  .seg-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 3px;
+    border-radius: var(--radius);
+    background: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .seg-btn {
+    border: 0;
+    border-radius: calc(var(--radius) - 2px);
+    padding: 5px 4px;
+    font-size: 11px;
+    font-weight: 500;
+    background: transparent;
+    color: var(--muted-foreground);
+    transition: background-color var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease), box-shadow var(--motion-fast) var(--ease);
+    white-space: nowrap;
+  }
+  .seg-btn:hover {
+    color: var(--foreground);
+  }
+  .seg-btn.active {
+    background: var(--surface-elevated);
+    color: var(--foreground);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 0 0 1px var(--border);
+  }
+  .seg-btn.active[data-diff="faang"] {
+    color: var(--destructive);
   }
 
+  /* JD card */
   .jd-role {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--foreground);
+    line-height: 1.25;
   }
-
   .jd-meta {
     font-family: var(--font-mono);
     font-size: 10.5px;
     color: var(--muted-foreground);
-    margin-top: 1px;
+    margin-top: 2px;
   }
-
   .skills {
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-    margin-top: 7px;
+    margin-top: 9px;
   }
-
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 2.5px 9px;
+    padding: 3px 8px;
     border-radius: var(--radius-full);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 500;
     color: var(--success);
     background: var(--success-bg);
     box-shadow: inset 0 0 0 1px var(--success-ring);
-    transition: transform var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
+    transition: all var(--motion-fast) var(--ease);
   }
-
   .chip.done {
     background: var(--success-solid);
-    color: #ffffff;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+    color: #fff;
+    box-shadow: none;
     transform: scale(1.03);
   }
 
-  /* Insights-style 4-cell KPI strip */
-  .hud-grid {
-    display: grid;
-    grid-template-columns: 1.7fr 1fr 0.8fr 0.8fr;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: var(--background);
-    flex-shrink: 0;
+  .inline-btn {
+    border: 0;
+    background: var(--surface-elevated);
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2.5px 8px;
+    border-radius: var(--radius-full);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+    transition: background-color var(--motion-fast) var(--ease);
   }
+  .inline-btn:hover { background: var(--muted); }
 
-  .hud-cell {
-    padding: 7px 14px;
+  /* Compact side guide list */
+  .guide-list {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-    transition: background-image var(--motion-base) var(--ease-standard);
+    gap: 6px;
   }
-
-  .hud-cell + .hud-cell {
-    border-left: 1px solid var(--border);
-  }
-
-  .hud-cell:hover {
-    background-image:
-      repeating-linear-gradient(45deg, transparent, transparent 10px, var(--hatch-color) 10px, var(--hatch-color) 11px),
-      repeating-linear-gradient(-45deg, transparent, transparent 10px, var(--hatch-color) 10px, var(--hatch-color) 11px);
-  }
-
-  .hud-label {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--muted-foreground);
-    line-height: 1.2;
-  }
-
-  .hud-value-row {
+  .guide-item {
     display: flex;
-    align-items: baseline;
-    gap: 5px;
-    margin-top: 2px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted-foreground);
   }
-
-  .hud-value {
-    font-family: var(--font-mono);
-    font-size: 17px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+  .guide-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     color: var(--foreground);
+    font-weight: 500;
   }
-
-  .hud-sub {
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .guide-val {
     font-family: var(--font-mono);
     font-size: 10.5px;
-    color: var(--subtle-foreground);
+    color: var(--muted-foreground);
     white-space: nowrap;
   }
 
-  .bar {
-    height: 6px;
-    background: var(--muted);
-    border-radius: var(--radius-full);
-    overflow: hidden;
-    margin-top: 6px;
-    box-shadow: inset 0 0 0 1px var(--border);
-  }
-
-  .bar > i {
-    display: block;
-    height: 100%;
-    width: 12%;
-    border-radius: var(--radius-full);
-    background: linear-gradient(90deg, rgb(var(--earth-ocean)), var(--success-solid));
-    transition: width 280ms var(--ease-standard);
-  }
-
-  .hud-cell.stat {
-    align-items: center;
-    text-align: center;
-    padding-inline: 8px;
-  }
-
-  .lives-text {
-    letter-spacing: 1.5px;
-    font-size: 15px;
-  }
-
-  /* Game stage area: concentric radius, scales neatly inside 100dvh */
-  .stage-section {
-    position: relative;
-    padding: 10px 18px;
-    flex: 1;
-    min-height: 0;
+  /* Center game stage column */
+  .center-col {
     display: flex;
     align-items: center;
     justify-content: center;
+    min-width: 0;
+    min-height: 0;
   }
 
   .stage-frame {
-    padding: 4px;
+    padding: 5px;
     border-radius: var(--radius-2xl);
     background: var(--frame-edge);
-    box-shadow: inset 0 0 0 1px var(--border);
+    box-shadow:
+      inset 0 0 0 1px var(--border-strong),
+      0 20px 50px -24px rgba(0, 0, 0, 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
-    max-width: 100%;
-    max-height: 100%;
     height: 100%;
+    max-width: 100%;
   }
 
   .stage {
@@ -680,10 +456,9 @@
     border-radius: var(--radius-xl);
     overflow: hidden;
     background: var(--canvas-bg);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     height: 100%;
     max-width: 100%;
-    aspect-ratio: 520 / 640;
+    aspect-ratio: 560 / 680;
   }
 
   canvas#game {
@@ -694,35 +469,86 @@
     cursor: pointer;
   }
 
-  /* Billu mascot (paper-cut SVG style) */
+  /* Top-canvas floating badges */
+  .canvas-top {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hud-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    background: var(--overlay-bg);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--foreground);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hud-pill.timer.urgent {
+    color: var(--destructive);
+    box-shadow: inset 0 0 0 1px var(--destructive-ring);
+    animation: pulseUrgent 0.55s ease-in-out infinite;
+  }
+
+  @keyframes pulseUrgent {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  .combo {
+    background: var(--foreground);
+    color: var(--background);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: var(--radius-full);
+    box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translateY(-4px) scale(0.9);
+    transition: opacity var(--motion-fast) var(--ease), transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .combo.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Billu mascot inside canvas */
   .billu {
     position: absolute;
     left: 10px;
     bottom: 10px;
     display: flex;
     align-items: flex-end;
-    gap: 8px;
+    gap: 7px;
     pointer-events: none;
     z-index: 3;
-    max-width: 82%;
+    max-width: 78%;
   }
-
   .billu-cat {
     width: 44px;
     height: 44px;
     flex: 0 0 auto;
-    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.14));
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
     transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-
-  .dark .billu-cat {
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
-  }
-
-  .billu-cat.pop {
-    transform: translateY(-4px) scale(1.1) rotate(-5deg);
-  }
-
+  .dark .billu-cat { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5)); }
+  .billu-cat.pop { transform: translateY(-5px) scale(1.12) rotate(-6deg); }
   .billu-bubble {
     background: var(--surface-elevated);
     color: var(--foreground);
@@ -730,127 +556,83 @@
     font-size: 11px;
     font-weight: 500;
     line-height: 1.3;
-    padding: 6px 10px;
+    padding: 5px 10px;
     border-radius: 12px 12px 12px 3px;
-    box-shadow:
-      0 0 0 1px var(--border-strong),
-      0 6px 16px -6px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 0 0 1px var(--border-strong), 0 6px 16px -6px rgba(0, 0, 0, 0.22);
     opacity: 0;
     transform: translateY(5px) scale(0.95);
-    transition: opacity var(--motion-base) var(--ease-standard), transform var(--motion-base) var(--ease-standard);
+    transition: opacity var(--motion-base) var(--ease), transform var(--motion-base) var(--ease);
   }
-
   .billu-bubble.show {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 
-  /* Combo badge */
-  .combo {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    z-index: 3;
-    pointer-events: none;
-    background: var(--foreground);
-    color: var(--background);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 5px 11px;
-    border-radius: var(--radius-full);
-    box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.25);
-    opacity: 0;
-    transform: translateY(-4px) scale(0.92);
-    transition: opacity var(--motion-fast) var(--ease-standard), transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .combo.show {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  /* Crisp frosted overlay inside the stage */
+  /* Canvas overlays */
   .overlay {
     position: absolute;
     inset: 0;
-    z-index: 4;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 22px 20px;
+    padding: 20px 18px;
     background: var(--overlay-bg);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     overflow-y: auto;
-    padding: 14px 16px;
   }
-
-  .overlay.hidden {
-    display: none;
-  }
+  .overlay.hidden { display: none; }
 
   .ov-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 500;
-    color: var(--muted-foreground);
-    background: var(--surface);
-    padding: 3px 9px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3.5px 10px;
     border-radius: var(--radius-full);
-    box-shadow: inset 0 0 0 1px var(--border);
-    margin-bottom: 8px;
+    box-shadow: inset 0 0 0 1px var(--primary-ring);
+    margin-bottom: 10px;
   }
-
   .overlay h2 {
     margin: 0 0 6px;
     font-family: var(--font-serif);
-    font-size: clamp(24px, 6vw, 34px);
+    font-size: clamp(30px, 6vw, 40px);
     font-weight: 400;
-    line-height: 1.04;
+    line-height: 1.03;
     letter-spacing: -0.015em;
     color: var(--foreground);
   }
-
   .overlay p {
-    margin: 0 0 10px;
+    margin: 0 0 14px;
     color: var(--muted-foreground);
-    font-size: 12px;
-    line-height: 1.45;
+    font-size: 13px;
+    line-height: 1.5;
     max-width: 390px;
   }
-
-  .overlay p strong,
-  .overlay p b {
-    color: var(--foreground);
-    font-weight: 600;
-  }
+  .overlay p b { color: var(--foreground); font-weight: 600; }
 
   .howto {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
     width: 100%;
-    max-width: 400px;
-    margin: 0 0 10px;
+    max-width: 410px;
+    margin: 0 0 14px;
     text-align: left;
   }
-
   .howto div {
     background: var(--surface-elevated);
     box-shadow: inset 0 0 0 1px var(--border);
     border-radius: var(--radius-lg);
-    padding: 7px 9px;
+    padding: 8px 10px;
     font-size: 11px;
     line-height: 1.35;
     color: var(--muted-foreground);
   }
-
   .howto b {
     display: inline-flex;
     align-items: center;
@@ -860,61 +642,36 @@
     margin-bottom: 2px;
   }
 
-  .howto-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    display: inline-block;
-  }
-
   .statgrid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 0;
     width: 100%;
-    max-width: 440px;
-    margin: 0 0 15px;
+    max-width: 430px;
+    margin: 0 0 14px;
     background: var(--surface-elevated);
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: 0 0 0 1px var(--border);
   }
-
   .statgrid div {
-    padding: 10px 6px;
+    padding: 9px 4px;
     border-right: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
   }
-
   .statgrid div:nth-child(4n) { border-right: 0; }
   .statgrid div:nth-child(n+5) { border-bottom: 0; }
-
   .statgrid b {
     display: block;
     font-family: var(--font-mono);
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
     color: var(--foreground);
   }
-
   .statgrid span {
     display: block;
-    font-size: 10px;
-    font-weight: 500;
+    font-size: 9.5px;
     color: var(--muted-foreground);
     margin-top: 2px;
-  }
-
-  .jdprev {
-    font-family: var(--font-mono);
-    font-size: 11px !important;
-    color: var(--muted-foreground) !important;
-    margin: 0 0 16px !important;
-  }
-
-  .jdprev b {
-    color: var(--success) !important;
   }
 
   .btns {
@@ -924,194 +681,258 @@
     flex-wrap: wrap;
     gap: 8px;
   }
-
   .btn-primary {
     border: 0;
     border-radius: var(--radius-full);
-    padding: 10px 20px;
+    padding: 10px 22px;
     font-size: 13.5px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--background);
     background: var(--foreground);
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    transition: opacity var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard);
+    transition: opacity var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease);
   }
-
-  .btn-primary:hover {
-    opacity: 0.9;
-    transform: translateY(-0.5px);
-  }
-
-  .btn-primary:active {
-    transform: scale(0.985);
-  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-0.5px); }
+  .btn-primary:active { transform: scale(0.98); }
 
   .btn-secondary {
     border: 0;
     border-radius: var(--radius-full);
-    padding: 10px 18px;
-    font-size: 13.5px;
+    padding: 10px 16px;
+    font-size: 13px;
     font-weight: 500;
     color: var(--foreground);
     background: var(--surface-elevated);
     box-shadow: inset 0 0 0 1px var(--border-strong);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: background-color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard);
+    transition: background-color var(--motion-fast) var(--ease);
   }
+  .btn-secondary:hover { background: var(--muted); }
 
-  .btn-secondary:hover {
-    background: var(--muted);
-    transform: translateY(-0.5px);
-  }
-
-  .btn-secondary:active {
-    transform: scale(0.985);
-  }
-
-  /* Controls & legend rows */
-  .controls-bar {
-    padding: 8px 18px;
-    border-top: 1px dashed var(--border);
+  /* Right panel metrics */
+  .match-big {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    flex-shrink: 0;
+  }
+  .match-num {
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+  }
+  .match-grade {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2.5px 8px;
+    border-radius: var(--radius-full);
+    background: var(--muted);
+    color: var(--muted-foreground);
+  }
+  .match-grade.good {
+    background: var(--success-bg);
+    color: var(--success);
+    box-shadow: inset 0 0 0 1px var(--success-ring);
+  }
+  .match-grade.mid {
+    background: var(--amber-bg);
+    color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber-ring);
+  }
+  .match-sub {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--subtle-foreground);
+    margin-top: 4px;
   }
 
-  .hint {
+  .bar {
+    height: 8px;
+    background: var(--muted);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-top: 8px;
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .bar > i {
+    display: block;
+    height: 100%;
+    width: 12%;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, rgb(var(--earth-ocean)), var(--success-solid));
+    transition: width 260ms var(--ease);
+  }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px dashed var(--border);
+  }
+  .mini-cell {
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .mini-cell:nth-child(odd) { border-right: 1px dashed var(--border); }
+  .mini-cell:nth-child(n+3) { border-top: 1px dashed var(--border); }
+  .mini-cell:hover {
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 10px, var(--hatch-color) 10px, var(--hatch-color) 11px),
+      repeating-linear-gradient(-45deg, transparent, transparent 10px, var(--hatch-color) 10px, var(--hatch-color) 11px);
+  }
+  .mini-lbl {
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+  }
+  .mini-val {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+  }
+
+  /* Dash & active power-ups */
+  .dash-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     font-family: var(--font-mono);
     font-size: 10.5px;
     color: var(--muted-foreground);
+  }
+  .dash-bar {
+    height: 6px;
+    background: var(--muted);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-top: 5px;
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .dash-bar > i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    border-radius: var(--radius-full);
+    transition: width 80ms linear;
+  }
+  .buff-list {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 6px;
+    gap: 5px;
+    margin-top: 8px;
   }
-
-  kbd {
+  .buff-pill {
     font-family: var(--font-mono);
     font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+    background: var(--cyan-bg);
+    color: var(--cyan);
+    box-shadow: inset 0 0 0 1px var(--cyan-ring);
+  }
+  .buff-pill.shield { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-ring); }
+  .buff-pill.magnet { background: var(--violet-bg); color: var(--violet); box-shadow: inset 0 0 0 1px var(--violet-ring); }
+  .buff-empty {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--subtle-foreground);
+  }
+
+  /* Control buttons grid */
+  .ctrl-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .ctrl-btn {
+    border: 0;
+    border-radius: var(--radius);
+    padding: 7px 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
     font-weight: 500;
-    padding: 1.5px 5px;
-    border-radius: 5px;
+    color: var(--foreground);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background-color var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease);
+  }
+  .ctrl-btn:hover { background: var(--muted); }
+  .ctrl-btn:active { transform: scale(0.97); }
+  .ctrl-btn.accent {
+    background: var(--primary-soft);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary-ring);
+  }
+
+  .keys-hint {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted-foreground);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    padding: 1px 4.5px;
+    border-radius: 4px;
     background: var(--surface);
     color: var(--foreground);
     box-shadow: inset 0 0 0 1px var(--border-strong), 0 1px 0 var(--border);
   }
 
-  .control-btns {
+  /* Live ATS event log */
+  .feed-card {
+    flex: 1;
+    min-height: 92px;
     display: flex;
-    gap: 6px;
+    flex-direction: column;
   }
-
-  .legend-row {
-    padding: 6px 18px;
-    border-top: 1px dashed var(--border);
-    background: var(--muted-20);
+  .feed-list {
+    padding: 8px 12px;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px 12px;
-    font-size: 11px;
-    color: var(--muted-foreground);
-    flex-shrink: 0;
-  }
-
-  .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .legend-item strong {
+    flex-direction: column;
+    gap: 4px;
     font-family: var(--font-mono);
     font-size: 10.5px;
-    font-weight: 500;
-    color: var(--foreground);
+    overflow-y: auto;
+    flex: 1;
   }
-
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    display: inline-block;
-    flex-shrink: 0;
-  }
-
-  /* Footer */
-  .site-footer {
-    padding: 8px 18px 10px;
-    border-top: 1px dashed var(--border);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px 14px;
-    font-size: 11px;
+  .feed-row {
     color: var(--muted-foreground);
-    flex-shrink: 0;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+  .feed-row.good { color: var(--success); }
+  .feed-row.bad { color: var(--destructive); }
+  .feed-row.gold { color: var(--amber); }
+  .feed-row.info { color: var(--cyan); }
 
-  @media (min-width: 560px) and (min-height: 620px) {
-    .site-frame {
-      height: 100dvh;
-      overflow: hidden;
-    }
-  }
-
-  .site-footer a {
-    color: var(--foreground);
-    text-decoration: underline;
-    text-decoration-color: var(--border-strong);
-    text-underline-offset: 3px;
-    transition: text-decoration-color var(--motion-fast) var(--ease-standard);
-  }
-
-  .site-footer a:hover {
-    text-decoration-color: var(--primary);
-  }
-
-  .footer-mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  @media (max-width: 520px) {
-    .hud-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .hud-cell:nth-child(3) {
-      border-left: 0;
-      border-top: 1px solid var(--border);
-    }
-    .hud-cell:nth-child(4) {
-      border-top: 1px solid var(--border);
-    }
-    .hud-cell.stat {
-      align-items: flex-start;
-      text-align: left;
-      padding-inline: 14px;
-    }
-    .howto {
+  /* Responsive tablet/mobile layout */
+  @media (max-width: 979px) {
+    .app-shell {
       grid-template-columns: 1fr;
+      max-width: 560px;
+      padding: 10px;
+      gap: 10px;
     }
-    .statgrid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .statgrid div:nth-child(2n) { border-right: 0; }
-    .statgrid div:nth-child(n+5) { border-bottom: 1px solid var(--border); }
-    .statgrid div:nth-child(n+7) { border-bottom: 0; }
-    .stage-section {
-      padding: 10px 12px;
-      flex: none;
+    .center-col {
+      order: -1;
     }
     .stage-frame {
       height: auto;
@@ -1121,15 +942,11 @@
       height: auto;
       width: 100%;
     }
-    .hero-section, .jd-body, .controls-bar, .legend-row, .site-footer {
-      padding-inline: 14px;
+    .feed-card {
+      max-height: 140px;
     }
-    .billu-cat {
-      width: 36px;
-      height: 36px;
-    }
-    .pill-label-hide-sm {
-      display: none;
+    .side-col {
+      overflow: visible;
     }
   }
 
@@ -1144,193 +961,223 @@
 </head>
 <body>
 
-<!-- Wide-screen interactive dot gutters -->
-<div class="frame-gutters" aria-hidden="true">
-  <div class="frame-gutters-inner">
-    <div class="gutter-band left">
-      <div class="gutter-fade-left">
-        <div class="gutter-dots"></div>
-        <div class="gutter-dots-lit" id="gutterLeft"></div>
-      </div>
-    </div>
-    <div class="gutter-band right">
-      <div class="gutter-fade-right">
-        <div class="gutter-dots"></div>
-        <div class="gutter-dots-lit" id="gutterRight"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="site-frame">
-  <main>
-    <!-- Compact title & description -->
-    <section class="hero-section">
-      <div class="hero-top">
-        <h1 class="hero-title">ATS <em>Boss Fight</em></h1>
-        <div class="header-group">
-          <button type="button" class="tactile-pill" id="headerNewJdBtn" aria-label="Generate a new job description" title="New JD">
-            <span class="pill-face pill-label-hide-sm">New JD</span>
-            <span class="pill-face icon-only" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
-                <path d="M21 3v5h-5"></path>
-              </svg>
-            </span>
-          </button>
-          <button type="button" class="tactile-pill" id="themeBtn" aria-label="Toggle theme" title="Toggle theme (T)">
-            <span class="pill-face icon-only" aria-hidden="true">
-              <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-              </svg>
-              <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-              </svg>
-            </span>
+<div class="app-shell">
+  <!-- LEFT SIDEBAR: Title, Modes, Difficulty, Job Description, Guide -->
+  <aside class="side-col" aria-label="Game info and setup">
+    <section class="card">
+      <div class="card-body">
+        <div class="title-top">
+          <h1 class="brand-title">ATS <em>Boss Fight</em></h1>
+          <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme (T)">
+            <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
           </button>
         </div>
+        <p class="brand-desc">
+          You are the resume. The scanner is the boss. <strong>Billu</strong> is your coach. Dodge audits, catch keywords, beat the ATS.
+        </p>
       </div>
-      <p class="hero-desc">
-        You are the resume. The scanner is the boss. <strong>Billu</strong> is your coach. Catch the JD keywords, dodge rejection traps, hit 90% match.
-      </p>
     </section>
 
-    <!-- Job description section -->
-    <section class="section-block" aria-label="Generated job description">
-      <aside class="side-note left" aria-hidden="true">
-        <span class="note-text">tailor to
-these skills</span>
-        <svg viewBox="0 0 72 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 4C8 22 24 41 59 38M50 30C53 34 57 37 61 38C57 40 53 42 49 46"></path>
-        </svg>
-      </aside>
-      <div class="jd-body">
-        <div class="jd-role-row">
-          <div class="jd-role" id="jdRole">Software Engineer Intern</div>
-          <span class="section-kicker" id="jdProgress">0 / 4 matched</span>
+    <section class="card">
+      <div class="card-head">
+        <span>Run setup</span>
+        <span id="goalTag">Goal 90%</span>
+      </div>
+      <div class="card-body seg-group">
+        <div>
+          <div class="seg-label"><span>Difficulty</span><span id="diffHint">Balanced</span></div>
+          <div class="seg-row" role="group" aria-label="Difficulty">
+            <button type="button" class="seg-btn" data-diff="intern">Intern</button>
+            <button type="button" class="seg-btn active" data-diff="sde">SDE</button>
+            <button type="button" class="seg-btn" data-diff="faang">FAANG</button>
+          </div>
         </div>
-        <div class="jd-meta" id="jdMeta">Collect the green keywords. Everything else is noise, or a trap.</div>
+        <div>
+          <div class="seg-label"><span>Mode</span><span id="modeHint">Hit goal</span></div>
+          <div class="seg-row" role="group" aria-label="Mode">
+            <button type="button" class="seg-btn active" data-mode="classic">Classic</button>
+            <button type="button" class="seg-btn" data-mode="blitz">60s Blitz</button>
+            <button type="button" class="seg-btn" data-mode="survival">Survival</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Current job description">
+      <div class="card-head">
+        <span>Job description</span>
+        <button type="button" class="inline-btn" id="sideNewJdBtn">New JD</button>
+      </div>
+      <div class="card-body">
+        <div class="jd-role" id="jdRole">Software Engineer Intern</div>
+        <div class="jd-meta" id="jdMeta">Bengaluru · Fresher-friendly. Allegedly.</div>
         <div class="skills" id="jdSkills"></div>
       </div>
     </section>
 
-    <!-- Insights-style 4-card HUD strip -->
-    <div class="hud-grid" role="status" aria-live="polite">
-      <div class="hud-cell">
-        <div class="hud-label">ATS match</div>
-        <div class="hud-value-row">
-          <span class="hud-value"><span id="matchPct">12</span>%</span>
-          <span class="hud-sub">/ 90% goal</span>
+    <section class="card">
+      <div class="card-head">
+        <span>Field guide</span>
+        <span id="jdProgress">0 / 4</span>
+      </div>
+      <div class="card-body guide-list">
+        <div class="guide-item"><span class="guide-left"><i class="dot" style="background:var(--success-solid)"></i>JD keyword</span><span class="guide-val">+8% / +6%</span></div>
+        <div class="guide-item"><span class="guide-left"><i class="dot" style="background:var(--subtle-foreground)"></i>Noise skill</span><span class="guide-val">+1%</span></div>
+        <div class="guide-item"><span class="guide-left"><i class="dot" style="background:var(--destructive)"></i>Rejection trap</span><span class="guide-val">-1 life</span></div>
+        <div class="guide-item"><span class="guide-left"><i class="dot" style="background:var(--destructive);box-shadow:0 0 0 2px var(--amber-ring)"></i>Fake referral</span><span class="guide-val">Flips red!</span></div>
+        <div class="guide-item"><span class="guide-left"><i class="dot" style="background:var(--amber-solid)"></i>Real referral</span><span class="guide-val">+15%, wipe</span></div>
+        <div class="guide-item"><span class="guide-left"><i class="dot" style="background:var(--cyan)"></i>Slow-mo / Shield</span><span class="guide-val">5s / 1 hit</span></div>
+        <div class="guide-item"><span class="guide-left"><i class="dot" style="background:var(--violet)"></i>AI tailor magnet</span><span class="guide-val">Pulls JD</span></div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- CENTER: Big playable game canvas -->
+  <main class="center-col">
+    <div class="stage-frame">
+      <div class="stage">
+        <canvas id="game" width="560" height="680" aria-label="ATS Boss Fight game canvas"></canvas>
+
+        <div class="canvas-top">
+          <div class="hud-pill timer" id="timerPill" style="display:none">60.0s</div>
+          <div class="hud-pill" id="wavePill">Wave 1</div>
+          <div class="combo" id="combo">Combo ×3</div>
         </div>
-        <div class="bar"><i id="matchBar"></i></div>
-      </div>
-      <div class="hud-cell stat">
-        <div class="hud-label">Lives</div>
-        <div class="hud-value lives-text" id="lives">♥♥♥</div>
-      </div>
-      <div class="hud-cell stat">
-        <div class="hud-label">Wave</div>
-        <div class="hud-value" id="wave">1</div>
-      </div>
-      <div class="hud-cell stat">
-        <div class="hud-label">Best</div>
-        <div class="hud-value" id="best">—</div>
+
+        <div class="billu" aria-hidden="true">
+          <svg class="billu-cat" id="billuCat" viewBox="0 0 56 56" fill="none">
+            <path d="M10 22L14 7L24 15H32L42 7L46 22C49 26 50 31 50 36C50 46 41 52 28 52C15 52 6 46 6 36C6 31 7 26 10 22Z" fill="#f3c892" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M14 19L16 11L22 16Z" fill="#e6a67e"/>
+            <path d="M42 19L40 11L34 16Z" fill="#e6a67e"/>
+            <path d="M24 15.5V21M28 15V22.5M32 15.5V21" stroke="#b4783e" stroke-width="2" stroke-linecap="round"/>
+            <g id="billuEyes">
+              <circle cx="20" cy="31" r="2.7" fill="#1f2328"/>
+              <circle cx="36" cy="31" r="2.7" fill="#1f2328"/>
+              <circle cx="19.1" cy="30.1" r="0.9" fill="#ffffff"/>
+              <circle cx="35.1" cy="30.1" r="0.9" fill="#ffffff"/>
+            </g>
+            <path d="M26 35.5L28 37.8L30 35.5Z" fill="#d87652"/>
+            <path id="billuMouth" d="M23.5 39.5Q26 42 28 38.5Q30 42 32.5 39.5" stroke="#1f2328" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+            <ellipse cx="14" cy="36.5" rx="3" ry="1.8" fill="#e88d82" opacity="0.55"/>
+            <ellipse cx="42" cy="36.5" rx="3" ry="1.8" fill="#e88d82" opacity="0.55"/>
+            <path d="M8 34L14 35M7.5 38.5L13.5 38M48 34L42 35M48.5 38.5L42.5 38" stroke="#1f2328" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+          <div class="billu-bubble" id="billuBubble">90% ki vellu!</div>
+        </div>
+
+        <div class="overlay" id="overlay">
+          <div class="ov-kicker" id="ovKicker">SDE mode · Classic</div>
+          <h2 id="ovTitle">Beat the scanner.</h2>
+          <p id="ovText">Postings close. Fake referrals bait you. Red ATS audit lasers lock on. Catch the JD keywords, press <b>Shift</b> to dash, hit <b>90%</b> match.</p>
+          <div class="howto" id="howto">
+            <div><b><i class="dot" style="background:var(--success-solid)"></i>JD keywords</b><br>Chain hits for combos & bonus %.</div>
+            <div><b><i class="dot" style="background:var(--destructive)"></i>Audit lasers</b><br>Red beam telegraphs. Dodge or dash!</div>
+            <div><b><i class="dot" style="background:var(--amber-solid)"></i>Fake referrals</b><br>Shimmers gold, then flips red!</div>
+            <div><b><i class="dot" style="background:var(--primary)"></i>Dash (Shift)</b><br>Brief invincibility + ghost trail.</div>
+          </div>
+          <div class="statgrid" id="statGrid" style="display:none"></div>
+          <div class="btns">
+            <button type="button" class="btn-primary" id="startBtn">Start applying</button>
+            <button type="button" class="btn-secondary" id="newJdBtn">New JD</button>
+          </div>
+        </div>
       </div>
     </div>
+  </main>
 
-    <!-- Playable stage -->
-    <section class="stage-section" aria-label="Game arena">
-      <aside class="side-note right" aria-hidden="true">
-        <span class="note-text">billu is
-watching</span>
-        <svg viewBox="0 0 72 52" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 4C8 22 24 41 59 38M50 30C53 34 57 37 61 38C57 40 53 42 49 46"></path>
-        </svg>
-      </aside>
-      <div class="stage-frame">
-        <div class="stage">
-          <canvas id="game" width="520" height="640" aria-label="ATS Boss Fight game canvas"></canvas>
-          <div class="combo" id="combo">Combo ×3</div>
-          <div class="billu" aria-hidden="true">
-            <svg class="billu-cat" id="billuCat" viewBox="0 0 56 56" fill="none">
-              <!-- Paper-cut styled Billu mascot -->
-              <path d="M10 22L14 7L24 15H32L42 7L46 22C49 26 50 31 50 36C50 46 41 52 28 52C15 52 6 46 6 36C6 31 7 26 10 22Z" fill="#f3c892" stroke="#1f2328" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M14 19L16 11L22 16Z" fill="#e6a67e"/>
-              <path d="M42 19L40 11L34 16Z" fill="#e6a67e"/>
-              <path d="M24 15.5V21M28 15V22.5M32 15.5V21" stroke="#b4783e" stroke-width="2" stroke-linecap="round"/>
-              <g id="billuEyes">
-                <circle cx="20" cy="31" r="2.7" fill="#1f2328"/>
-                <circle cx="36" cy="31" r="2.7" fill="#1f2328"/>
-                <circle cx="19.1" cy="30.1" r="0.9" fill="#ffffff"/>
-                <circle cx="35.1" cy="30.1" r="0.9" fill="#ffffff"/>
-              </g>
-              <path d="M26 35.5L28 37.8L30 35.5Z" fill="#d87652"/>
-              <path id="billuMouth" d="M23.5 39.5Q26 42 28 38.5Q30 42 32.5 39.5" stroke="#1f2328" stroke-width="1.9" stroke-linecap="round" fill="none"/>
-              <ellipse cx="14" cy="36.5" rx="3" ry="1.8" fill="#e88d82" opacity="0.55"/>
-              <ellipse cx="42" cy="36.5" rx="3" ry="1.8" fill="#e88d82" opacity="0.55"/>
-              <path d="M8 34L14 35M7.5 38.5L13.5 38M48 34L42 35M48.5 38.5L42.5 38" stroke="#1f2328" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
-            </svg>
-            <div class="billu-bubble" id="billuBubble">90% ki vellu!</div>
-          </div>
-
-          <div class="overlay" id="overlay">
-            <div class="ov-kicker" id="ovKicker">Larpathon · A real problem, playable</div>
-            <h2 id="ovTitle">Beat the scanner.</h2>
-            <p id="ovText">Postings close. CGPA cutoffs bite. "1+ years experience" walls fall on freshers. Catch the keywords this JD actually wants, dodge rejection traps, hit <b>90% match</b>.</p>
-            <div class="howto" id="howto">
-              <div><b><i class="howto-dot" style="background:var(--success-solid)"></i>JD keyword</b><br>+8% / +6% match. Tailoring actually works.</div>
-              <div><b><i class="howto-dot" style="background:var(--destructive)"></i>Rejection trap</b><br>-1 life, -5%. Even the fake TATA email.</div>
-              <div><b><i class="howto-dot" style="background:var(--amber)"></i>Golden referral</b><br>Rare. +15% and clears every active trap.</div>
-              <div><b><i class="howto-dot" style="background:var(--primary)"></i>Keyword combo</b><br>Chain JD hits in a row for bonus match.</div>
-            </div>
-            <div class="statgrid" id="statGrid" style="display:none"></div>
-            <p class="jdprev" id="jdPrev"></p>
-            <div class="btns">
-              <button type="button" class="btn-primary" id="startBtn">Start applying</button>
-              <button type="button" class="btn-secondary" id="newJdBtn">New JD</button>
-            </div>
-          </div>
+  <!-- RIGHT SIDEBAR: Live HUD, Power-ups, Controls, Live Log -->
+  <aside class="side-col" aria-label="Live stats and controls">
+    <section class="card">
+      <div class="card-head">
+        <span>ATS match</span>
+        <span id="goalLabel">/ 90% goal</span>
+      </div>
+      <div class="card-body">
+        <div class="match-big">
+          <div class="match-num"><span id="matchPct">12</span>%</div>
+          <span class="match-grade" id="matchGrade">Screening</span>
+        </div>
+        <div class="bar"><i id="matchBar"></i></div>
+        <div class="match-sub" id="bossTitle">Wave 1 · Automated filter</div>
+      </div>
+      <div class="mini-grid">
+        <div class="mini-cell">
+          <span class="mini-lbl">Lives</span>
+          <span class="mini-val" id="lives">♥♥♥</span>
+        </div>
+        <div class="mini-cell">
+          <span class="mini-lbl">Wave</span>
+          <span class="mini-val" id="wave">1</span>
+        </div>
+        <div class="mini-cell">
+          <span class="mini-lbl">Combo</span>
+          <span class="mini-val" id="comboStat">×0</span>
+        </div>
+        <div class="mini-cell">
+          <span class="mini-lbl">Best</span>
+          <span class="mini-val" id="best">—</span>
         </div>
       </div>
     </section>
 
-    <!-- Controls & shortcuts -->
-    <div class="controls-bar">
-      <div class="hint">
-        <span><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> move</span>
-        <span>·</span>
-        <span>drag on mobile</span>
-        <span>·</span>
-        <span><kbd>P</kbd> pause</span>
-        <span>·</span>
-        <span><kbd>M</kbd> mute</span>
-        <span>·</span>
-        <span><kbd>T</kbd> theme</span>
+    <section class="card">
+      <div class="card-head">
+        <span>Abilities & buffs</span>
+        <span id="scoreTag">0 pts</span>
       </div>
-      <div class="control-btns">
-        <button type="button" class="inline-action" id="pauseBtn" aria-label="Pause game">Pause</button>
-        <button type="button" class="inline-action" id="soundBtn" aria-label="Toggle sound">Sound on</button>
+      <div class="card-body">
+        <div class="dash-row">
+          <span>Dash (<kbd>Shift</kbd>)</span>
+          <span id="dashStatus">Ready</span>
+        </div>
+        <div class="dash-bar"><i id="dashBar"></i></div>
+        <div class="buff-list" id="buffList">
+          <span class="buff-empty">No active buffs</span>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Legend -->
-    <div class="legend-row">
-      <span class="legend-item"><i class="dot" style="background:var(--success-solid)"></i>JD keyword <strong>+match</strong></span>
-      <span class="legend-item"><i class="dot" style="background:var(--subtle-foreground)"></i>Wrong keyword <strong>+1%</strong></span>
-      <span class="legend-item"><i class="dot" style="background:var(--destructive)"></i>Trap <strong>-1 life</strong></span>
-      <span class="legend-item"><i class="dot" style="background:var(--amber)"></i>Referral <strong>+15%</strong></span>
-    </div>
-  </main>
+    <section class="card">
+      <div class="card-head">
+        <span>Controls</span>
+        <span id="soundTag">SFX on</span>
+      </div>
+      <div class="card-body">
+        <div class="ctrl-grid">
+          <button type="button" class="ctrl-btn accent" id="pauseBtn">Pause</button>
+          <button type="button" class="ctrl-btn" id="dashBtn">Dash</button>
+          <button type="button" class="ctrl-btn" id="soundBtn">Mute</button>
+          <button type="button" class="ctrl-btn" id="restartBtn">Restart</button>
+        </div>
+        <div class="keys-hint">
+          <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd></span>
+          <span><kbd>Shift</kbd> dash</span>
+          <span><kbd>P</kbd> pause</span>
+          <span><kbd>M</kbd> mute</span>
+          <span><kbd>R</kbd> retry</span>
+          <span><kbd>T</kbd> theme</span>
+        </div>
+      </div>
+    </section>
 
-  <footer class="site-footer">
-    <div class="footer-mark">
-      <span>Built for Larpathon. Skills over filters.</span>
-    </div>
-    <div>
-      UI inspired by <a href="https://github.com/AdityaKodez/adityaojha" target="_blank" rel="noopener noreferrer">AdityaKodez/adityaojha</a>
-    </div>
-  </footer>
+    <section class="card feed-card">
+      <div class="card-head">
+        <span>ATS activity log</span>
+        <span id="nearMissTag">0 dodged</span>
+      </div>
+      <div class="feed-list" id="feedList">
+        <div class="feed-row info">System: 247 applicants in queue.</div>
+        <div class="feed-row">Tip: press Shift to dash through lasers.</div>
+        <div class="feed-row">Watch out for fake referrals.</div>
+      </div>
+    </section>
+  </aside>
 </div>
 
 <script>
@@ -1342,65 +1189,52 @@ function isDark(){ return rootEl.classList.contains("dark"); }
 function toggleTheme(){
   rootEl.classList.toggle("dark");
   try { localStorage.setItem("atsTheme", isDark() ? "dark" : "light"); } catch (e) {}
+  sfx.click();
 }
 document.getElementById("themeBtn").addEventListener("click", toggleTheme);
 
-/* ============ Interactive gutter dots (wide screens) ============ */
-(function initGutters(){
-  const left = document.getElementById("gutterLeft");
-  const right = document.getElementById("gutterRight");
-  if (!left || !right) return;
-  const mq = window.matchMedia("(min-width: 68rem) and (hover: hover) and (pointer: fine)");
-  let boxes = [], measured = false, raf = 0, cx = 0, cy = 0;
-  function measure(){
-    boxes = [left, right].map(el => {
-      const r = el.getBoundingClientRect();
-      return { el, left: r.left, right: r.right, top: r.top, lit: false };
-    });
-    measured = true;
+/* ============ Config: Difficulty & Modes ============ */
+const DIFFS = {
+  intern: {
+    label: "Intern", hint: "Chill pace", lives: 4, goal: 85,
+    baseInterval: 0.98, minInterval: 0.48, baseSpeed: 150, waveSpeed: 28,
+    trapChance: 0.25, fakeRefChance: 0.03, swayChance: 0.14, laserEvery: 16, waveLen: 18
+  },
+  sde: {
+    label: "SDE", hint: "Tough & fair", lives: 3, goal: 90,
+    baseInterval: 0.84, minInterval: 0.34, baseSpeed: 190, waveSpeed: 40,
+    trapChance: 0.34, fakeRefChance: 0.075, swayChance: 0.28, laserEvery: 10, waveLen: 15
+  },
+  faang: {
+    label: "FAANG", hint: "Nightmare", lives: 2, goal: 95,
+    baseInterval: 0.68, minInterval: 0.26, baseSpeed: 235, waveSpeed: 52,
+    trapChance: 0.42, fakeRefChance: 0.12, swayChance: 0.45, laserEvery: 6.5, waveLen: 13
   }
-  function paint(){
-    raf = 0;
-    for (const b of boxes){
-      const near = cx >= b.left - 128 && cx <= b.right + 128;
-      if (near){
-        b.el.style.setProperty("--gutter-x", (cx - b.left) + "px");
-        b.el.style.setProperty("--gutter-y", (cy - b.top) + "px");
-        if (!b.lit){ b.el.style.setProperty("--gutter-lit", "1"); b.lit = true; }
-      } else if (b.lit){
-        b.el.style.setProperty("--gutter-lit", "0"); b.lit = false;
-      }
-    }
-  }
-  function onMove(e){
-    if (!measured) measure();
-    cx = e.clientX; cy = e.clientY;
-    if (!raf) raf = requestAnimationFrame(paint);
-  }
-  function dim(){
-    for (const b of boxes){
-      if (b.lit){ b.el.style.setProperty("--gutter-lit", "0"); b.lit = false; }
-    }
-  }
-  function sync(){
-    if (mq.matches){
-      window.addEventListener("pointermove", onMove, { passive: true });
-      window.addEventListener("resize", ()=>{ measured = false; });
-      document.documentElement.addEventListener("pointerleave", dim);
-    } else {
-      window.removeEventListener("pointermove", onMove);
-      dim();
-    }
-  }
-  sync();
-  mq.addEventListener("change", sync);
-})();
+};
 
-/* ============ ATS Boss Fight game engine ============ */
+const MODES = {
+  classic:  { label: "Classic",   hint: "Hit goal" },
+  blitz:    { label: "60s Blitz", hint: "Sprint!" },
+  survival: { label: "Survival",  hint: "Endless" }
+};
+
+const BOSS_WAVES = [
+  "Automated filter",
+  "Screening round",
+  "DSA ambush",
+  "System design trap",
+  "\"We'll get back to you\"",
+  "6-round hiring committee",
+  "Final boss: HR"
+];
+
+let difficulty = "sde";
+let gameMode = "classic";
+
+/* ============ Canvas setup ============ */
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
-const W = 520, H = 640;
-
+const W = 560, H = 680;
 (function fitCanvas(){
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = W * dpr;
@@ -1410,90 +1244,192 @@ const W = 520, H = 640;
 
 const $ = id => document.getElementById(id);
 const els = {
+  goalTag:$("goalTag"), goalLabel:$("goalLabel"), diffHint:$("diffHint"), modeHint:$("modeHint"),
   role:$("jdRole"), meta:$("jdMeta"), skills:$("jdSkills"), jdProgress:$("jdProgress"),
-  pct:$("matchPct"), bar:$("matchBar"), lives:$("lives"), wave:$("wave"), best:$("best"),
+  pct:$("matchPct"), grade:$("matchGrade"), bar:$("matchBar"), bossTitle:$("bossTitle"),
+  lives:$("lives"), wave:$("wave"), comboStat:$("comboStat"), best:$("best"),
+  scoreTag:$("scoreTag"), dashBar:$("dashBar"), dashStatus:$("dashStatus"), buffList:$("buffList"),
+  timerPill:$("timerPill"), wavePill:$("wavePill"), combo:$("combo"),
   overlay:$("overlay"), ovKicker:$("ovKicker"), ovTitle:$("ovTitle"), ovText:$("ovText"),
-  howto:$("howto"), statGrid:$("statGrid"), jdPrev:$("jdPrev"),
-  start:$("startBtn"), newJd:$("newJdBtn"), headerNewJd:$("headerNewJdBtn"),
-  sound:$("soundBtn"), pause:$("pauseBtn"), combo:$("combo"),
+  howto:$("howto"), statGrid:$("statGrid"), start:$("startBtn"), newJd:$("newJdBtn"),
+  sideNewJd:$("sideNewJdBtn"), pause:$("pauseBtn"), dashBtn:$("dashBtn"),
+  sound:$("soundBtn"), soundTag:$("soundTag"), restart:$("restartBtn"),
+  feed:$("feedList"), nearMissTag:$("nearMissTag"),
   billuCat:$("billuCat"), billuEyes:$("billuEyes"), billuMouth:$("billuMouth"), billuBubble:$("billuBubble")
 };
 
-/* ---- AI JD generator (built-in, no external API) ---- */
+/* ============ Data pools (pro + hilarious) ============ */
 const SKILL_POOL = ["Python","Java","C++","SQL","JavaScript","TypeScript","React","FastAPI",
-  "Docker","AWS","MCP","REST APIs","PostgreSQL","Git","Linux","Flutter","Terraform","DSA","OOP","AI Agents"];
+  "Docker","AWS","MCP","REST APIs","PostgreSQL","Git","Linux","Flutter","Terraform","DSA","OOP","AI Agents","Kubernetes","Redis"];
+
 const ROLES = [
   { role:"Software Engineer Intern", where:"Bengaluru · Hybrid", flavour:"Fresher-friendly. Allegedly." },
   { role:"Associate SDE Intern", where:"Bengaluru · On-site", flavour:"Backend team. Mentorship promised." },
-  { role:"Graduate Engineer Trainee", where:"Bengaluru North · Full-time", flavour:"0 to 1 years. Actually means it." },
-  { role:"Junior Cloud & DevOps Engineer", where:"Remote · India", flavour:"Entry level. Bring your own cloud." },
-  { role:"AI Engineer Intern", where:"Remote · India", flavour:"Agents, tools, and one very long JD." },
-  { role:"Full-Stack Developer Intern", where:"Hyderabad · Hybrid", flavour:"Ship fast, learn faster." },
-  { role:"Data Engineering Intern", where:"Pune · Hybrid", flavour:"Pipelines, lakes, and SQL at 2am." },
-  { role:"Software Engineer (Exceller)", where:"Pan-India · Flexible shifts", flavour:"Skill up across technologies and roles." }
+  { role:"Graduate Engineer Trainee", where:"Bengaluru North", flavour:"0 to 1 years. Actually means it." },
+  { role:"Junior Cloud & DevOps", where:"Remote · India", flavour:"Bring your own AWS bill." },
+  { role:"AI Engineer Intern", where:"Remote · India", flavour:"Agents, RAG, and one 900-word JD." },
+  { role:"Full-Stack Intern", where:"Hyderabad · Hybrid", flavour:"Ship fast, cry in prod faster." },
+  { role:"Data Engineering Intern", where:"Pune · Hybrid", flavour:"Pipelines, lakes, SQL at 2am." },
+  { role:"SWE (Exceller)", where:"Pan-India · Shifts", flavour:"Skill up across 14 frameworks." }
 ];
-const TRAPS = ["POSTING CLOSED (again!)","CGPA < 7.0","1+ YRS EXP for intern?!","FAKE TATA EMAIL",
-  "GHOSTED","ATS SAYS NO","APPLY BY YESTERDAY","NEPO BABY SPOTTED","NO RESPONSE","7.0 CUTOFF"];
-const GOOD_QUIPS = ["Tailored!","ATS is impressed","Keyword unlocked","Scanner approves","That's the one!","HR might actually read this"];
-const MEH_QUIPS  = ["Meh, +1%","Not in JD...","Noise.","Generic resume energy"];
-const TRAP_QUIPS = ["Ouch. Classic.","Scanner: 1, You: 0","Pain. Real pain.","That one hurt"];
+
+const TRAPS = [
+  "POSTING CLOSED", "CGPA < 7.0", "1+ YR EXP (intern?)", "FAKE TATA EMAIL",
+  "GHOSTED", "ATS SAYS NO", "APPLY BY YESTERDAY", "NEPO BABY",
+  "60m OA FOR 4 LPA", "WE MOVED FORWARD", "UNPAID EXPOSURE", "200+ APPLICANTS",
+  "\"COMPETITIVE\" PAY", "6-DAY OFFICE", "LINKEDIN EASY BAIT", "NO RESPONSE"
+];
+
+const GOOD_QUIPS = ["Tailored!","ATS approves","Keyword locked","HR woke up!","Clean match!","Big resume energy"];
+const MEH_QUIPS  = ["Noise.","Not in JD...","Meh +1%","Generic CV"];
+const TRAP_QUIPS = ["Ouch. Classic.","Scanner: 1, You: 0","Pain.","Emotional damage"];
 const BILLU = {
-  start:["90% ki vellu!","Green vi catch cheyyi!","Scanner ni kotteyyi!"],
+  start:["90% ki vellu!","Dash ready petko!","Scanner ni kotteyyi!"],
   good:["Tailored ra!","Adhe spirit!","ATS impressed!"],
-  combo:["Combo! Aagaku!","Fire mode!","Billu proud!"],
-  trap:["Dodge that!","Ayyo! Careful!","Trap ra, trap!"],
-  meh:["Adhi JD lo ledu...","Meh. Focus!"],
-  referral:["Referral! Jackpot!","ATS bypass!"],
-  win:["Interview unlocked ra!"],
+  combo:["COMBO! Aagaku!","Sunglasses mode!","Billu proud ra!"],
+  trap:["Ayyo! Careful!","Trap ra trap!","Dodge cheyyi!"],
+  fake:["FAKE REFERRAL! Run!","Scam ra adhi!"],
+  laser:["LASER! Dash cheyyi!","Audit beam incoming!"],
+  shield:["Shield saved you!","Coffee power!"],
+  slow:["HR lunch break!","Slow-mo baby!"],
+  magnet:["AI tailor magnet!","Auto-collecting!"],
+  near:["CLOSE CALL!","Matrix dodge ra!"],
+  dash:["WHOOSH!","Smooth dodge!"],
+  referral:["JACKPOT! ATS skipped!","Nepotism unlocked!"],
+  win:["INTERVIEW UNLOCKED ra!"],
   lose:["Parledu, malli try cheyyi"],
-  wave:["Scanner speed perigindi!","Wave vastundi, ready!"]
+  wave:["Speed perigindi! Ready!"]
 };
 
-let jd = null, collected = new Set();
+/* ============ Rich procedural WebAudio SFX engine ============ */
+let audioCtx = null, soundOn = true;
+function ensureAudio(){
+  if (!soundOn) return null;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  } catch (e) { return null; }
+}
+
+function tone(freq, dur, type, vol, delay, slideTo){
+  const ac = ensureAudio(); if (!ac) return;
+  const t = ac.currentTime + (delay || 0);
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(freq, t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(25, slideTo), t + dur);
+  g.gain.setValueAtTime(vol || 0.06, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(ac.destination);
+  o.start(t); o.stop(t + dur);
+}
+
+function noiseBurst(dur, vol, filterFreq, delay){
+  const ac = ensureAudio(); if (!ac) return;
+  const t = ac.currentTime + (delay || 0);
+  const bufSize = Math.max(1, Math.floor(ac.sampleRate * dur));
+  const buf = ac.createBuffer(1, bufSize, ac.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+  const src = ac.createBufferSource(); src.buffer = buf;
+  const filt = ac.createBiquadFilter(); filt.type = "bandpass"; filt.frequency.value = filterFreq || 1200; filt.Q.value = 0.8;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(vol || 0.08, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(filt).connect(g).connect(ac.destination);
+  src.start(t); src.stop(t + dur);
+}
+
+const sfx = {
+  click(){ tone(560, 0.04, "triangle", 0.035, 0, 720); },
+  good(combo){
+    const base = 660 + Math.min(combo, 10) * 58;
+    tone(base, 0.09, "sine", 0.07);
+    tone(base * 1.498, 0.11, "triangle", 0.055, 0.05);
+    if (combo >= 4) tone(base * 2, 0.12, "sine", 0.04, 0.09);
+  },
+  meh(){ tone(340, 0.06, "triangle", 0.035, 0, 260); },
+  hit(){
+    tone(160, 0.25, "sawtooth", 0.1, 0, 52);
+    noiseBurst(0.18, 0.11, 520);
+  },
+  fakeFlip(){ tone(440, 0.09, "square", 0.045, 0, 220); tone(320, 0.1, "square", 0.04, 0.06, 170); },
+  dash(){ noiseBurst(0.14, 0.065, 2200); tone(520, 0.12, "sine", 0.04, 0, 180); },
+  nearMiss(){ tone(980, 0.06, "sine", 0.038, 0, 1400); },
+  shieldUp(){ [523, 659, 784].forEach((f,i)=>tone(f, 0.1, "sine", 0.05, i*0.05)); },
+  shieldBreak(){ noiseBurst(0.22, 0.12, 3400); tone(880, 0.22, "sawtooth", 0.055, 0, 190); },
+  slowMo(){ tone(640, 0.35, "sine", 0.06, 0, 160); },
+  magnet(){ [520, 660, 820, 1040].forEach((f,i)=>tone(f, 0.08, "triangle", 0.045, i*0.045)); },
+  laserWarn(){ tone(1100, 0.07, "square", 0.025); tone(1100, 0.07, "square", 0.025, 0.22); },
+  laserFire(){ tone(120, 0.38, "sawtooth", 0.085, 0, 60); noiseBurst(0.32, 0.09, 900); },
+  referral(){ [880, 1108, 1318, 1760, 2217].forEach((f,i)=>tone(f, 0.16, "sine", 0.065, i*0.065)); },
+  wave(){ tone(392, 0.12, "square", 0.038); tone(523, 0.16, "square", 0.042, 0.12); },
+  tick(){ tone(920, 0.05, "square", 0.03); },
+  win(){ [523, 659, 784, 1046, 1318, 1568].forEach((f,i)=>tone(f, 0.22, "triangle", 0.075, i*0.09)); },
+  lose(){ [340, 310, 270, 190].forEach((f,i)=>tone(f, 0.24, "sawtooth", 0.06, i*0.18, f*0.86)); }
+};
+
+function toggleSound(){
+  soundOn = !soundOn;
+  els.sound.textContent = soundOn ? "Mute" : "Unmute";
+  els.soundTag.textContent = soundOn ? "SFX on" : "Muted";
+}
+els.sound.addEventListener("click", toggleSound);
+
+/* ============ Helpers ============ */
 function shuffle(a){ const x=a.slice(); for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; }
 function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
 function easeOutBack(t){ const c=1.70158; return 1 + (c+1)*Math.pow(t-1,3) + c*Math.pow(t-1,2); }
+function reducedMotion(){ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
+function logEvent(msg, cls){
+  const row = document.createElement("div");
+  row.className = "feed-row" + (cls ? " " + cls : "");
+  row.textContent = msg;
+  els.feed.prepend(row);
+  while (els.feed.children.length > 9) els.feed.lastChild.remove();
+}
+
+/* ============ JD Generator ============ */
+let jd = null, collected = new Set();
 function generateJD(){
   const r = pick(ROLES);
   jd = { role:r.role, where:r.where, flavour:r.flavour, skills:shuffle(SKILL_POOL).slice(0,4) };
   collected = new Set();
   renderJD();
 }
-
 function renderJD(){
   els.role.textContent = jd.role;
   els.meta.textContent = jd.where + " · " + jd.flavour;
-  els.jdProgress.textContent = collected.size + " / " + jd.skills.length + " matched";
+  els.jdProgress.textContent = collected.size + " / " + jd.skills.length;
   els.skills.innerHTML = "";
-  jd.skills.forEach(s=>{
+  jd.skills.forEach(s => {
     const c = document.createElement("span");
     c.className = "chip" + (collected.has(s) ? " done" : "");
     c.textContent = (collected.has(s) ? "✓ " : "") + s;
     els.skills.appendChild(c);
   });
-  els.jdPrev.innerHTML = "Next JD: <b>" + jd.role + "</b> · wants " + jd.skills.join(", ");
 }
 
-/* ---- Billu SVG mascot expressions ---- */
+/* ============ Billu Mascot ============ */
 let billuTimer = null;
 function setBilluMood(mood){
   if (mood === "hype" || mood === "win") {
     els.billuEyes.innerHTML = '<path d="M16.5 31.5Q20 27 23.5 31.5M32.5 31.5Q36 27 39.5 31.5" stroke="#1f2328" stroke-width="2.3" stroke-linecap="round" fill="none"/>';
     els.billuMouth.setAttribute("d", "M22.5 39Q28 45 33.5 39");
   } else if (mood === "shock") {
-    els.billuEyes.innerHTML = '<circle cx="20" cy="31" r="3.6" fill="#ffffff" stroke="#1f2328" stroke-width="1.8"/><circle cx="20" cy="31" r="1.4" fill="#1f2328"/><circle cx="36" cy="31" r="3.6" fill="#ffffff" stroke="#1f2328" stroke-width="1.8"/><circle cx="36" cy="31" r="1.4" fill="#1f2328"/>';
+    els.billuEyes.innerHTML = '<circle cx="20" cy="31" r="3.6" fill="#fff" stroke="#1f2328" stroke-width="1.8"/><circle cx="20" cy="31" r="1.4" fill="#1f2328"/><circle cx="36" cy="31" r="3.6" fill="#fff" stroke="#1f2328" stroke-width="1.8"/><circle cx="36" cy="31" r="1.4" fill="#1f2328"/>';
     els.billuMouth.setAttribute("d", "M25.5 41.5A2.5 3 0 1 1 30.5 41.5A2.5 3 0 1 1 25.5 41.5");
   } else if (mood === "sad") {
     els.billuEyes.innerHTML = '<path d="M17 32.5L23 30.5M39 32.5L33 30.5" stroke="#1f2328" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="33.5" r="1.6" fill="#1f2328"/><circle cx="36" cy="33.5" r="1.6" fill="#1f2328"/>';
     els.billuMouth.setAttribute("d", "M23.5 42.5Q28 38 32.5 42.5");
   } else {
-    els.billuEyes.innerHTML = '<circle cx="20" cy="31" r="2.7" fill="#1f2328"/><circle cx="36" cy="31" r="2.7" fill="#1f2328"/><circle cx="19.1" cy="30.1" r="0.9" fill="#ffffff"/><circle cx="35.1" cy="30.1" r="0.9" fill="#ffffff"/>';
+    els.billuEyes.innerHTML = '<circle cx="20" cy="31" r="2.7" fill="#1f2328"/><circle cx="36" cy="31" r="2.7" fill="#1f2328"/><circle cx="19.1" cy="30.1" r="0.9" fill="#fff"/><circle cx="35.1" cy="30.1" r="0.9" fill="#fff"/>';
     els.billuMouth.setAttribute("d", "M23.5 39.5Q26 42 28 38.5Q30 42 32.5 39.5");
   }
 }
-
 function billuSay(mood, lines, holdMs){
   setBilluMood(mood);
   els.billuCat.classList.add("pop");
@@ -1504,76 +1440,132 @@ function billuSay(mood, lines, holdMs){
     els.billuCat.classList.remove("pop");
     els.billuBubble.classList.remove("show");
     if (state === "playing") setBilluMood("idle");
-  }, holdMs || 1600);
+  }, holdMs || 1450);
 }
 
-/* ---- Sound: tiny WebAudio bleeps, no files ---- */
-let audioCtx = null, soundOn = true;
-function beep(freq, dur, type, vol, delay){
-  if (!soundOn) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    const t = audioCtx.currentTime + (delay || 0);
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = type || "sine"; o.frequency.value = freq;
-    g.gain.setValueAtTime(vol || 0.06, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g).connect(audioCtx.destination);
-    o.start(t); o.stop(t + dur);
-  } catch (e) {}
-}
-const sfx = {
-  good(combo){ const base = 760 + Math.min(combo,8)*60; beep(base,.09,"sine",.07); beep(base*1.5,.1,"sine",.05,.055); },
-  meh(){ beep(520,.07,"triangle",.04); },
-  hit(){ beep(150,.22,"sawtooth",.09); beep(90,.28,"sawtooth",.06,.05); },
-  referral(){ [880,1174,1568,2093].forEach((f,i)=>beep(f,.14,"sine",.06,i*.07)); },
-  win(){ [660,880,1100,1320,1760].forEach((f,i)=>beep(f,.18,"sine",.07,i*.11)); },
-  lose(){ [400,300,200,140].forEach((f,i)=>beep(f,.2,"triangle",.07,i*.13)); },
-  wave(){ beep(440,.1,"square",.035); beep(440,.1,"square",.035,.13); }
+/* ============ Game State ============ */
+const player = {
+  x:W/2, y:H-96, w:64, h:80, tx:W/2,
+  flash:0, squash:0, tilt:0, vx:0,
+  dashT:0, dashCd:0, invuln:0, dashDir:0
 };
-function toggleSound(){
-  soundOn = !soundOn;
-  els.sound.textContent = soundOn ? "Sound on" : "Muted";
-}
-els.sound.addEventListener("click", toggleSound);
 
-/* ---- Game state ---- */
-const player = { x:W/2, y:H-92, w:64, h:80, tx:W/2, flash:0, squash:0, tilt:0, vx:0 };
-let state = "idle";
-let items = [], particles = [], floaters = [], specks = [];
-let match = 12, lives = 3, wave = 1, elapsed = 0, spawnT = 0, shake = 0, lastTs = 0;
+let state = "idle"; /* idle | playing | paused | won | lost */
+let items = [], particles = [], floaters = [], rings = [], ghosts = [], specks = [];
+let laser = null; /* { x, w, phase: 'warn'|'fire', t, dur, hit } */
+let waveBanner = { text:"", sub:"", t:0 };
+let match = 12, score = 0, lives = 3, maxLives = 3, wave = 1;
+let elapsed = 0, timeLeft = 60, lastSecTick = 6;
+let spawnT = 0.35, laserT = 8, shake = 0, hitStop = 0, lastTs = 0;
 let combo = 0, maxCombo = 0, referralsSpawned = 0, winFlash = 0, endTimer = null;
+let shield = false, slowT = 0, magnetT = 0;
 let stats = null;
-let bestMatch = 0;
-try { bestMatch = parseInt(localStorage.getItem("atsBest") || "0", 10) || 0; } catch (e) {}
 const keys = {};
-for (let i = 0; i < 62; i++) specks.push({ x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.5+0.5, s:5+Math.random()*16 });
 
-function freshStats(){ return { good:0, meh:0, trapsHit:0, trapsDodged:0, referrals:0, best:12 }; }
+for (let i = 0; i < 65; i++){
+  specks.push({ x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.5+0.5, s:6+Math.random()*18 });
+}
+
+function bestKey(){ return "atsBest_" + difficulty + "_" + gameMode; }
+function getBest(){
+  try { return parseInt(localStorage.getItem(bestKey()) || "0", 10) || 0; } catch (e) { return 0; }
+}
+function saveBest(v){
+  try { localStorage.setItem(bestKey(), String(v)); } catch (e) {}
+}
+
+function freshStats(){
+  return { good:0, meh:0, trapsHit:0, trapsDodged:0, nearMiss:0, referrals:0, fakesAvoided:0 };
+}
 stats = freshStats();
 
+function syncModeLabels(){
+  const d = DIFFS[difficulty];
+  const m = MODES[gameMode];
+  els.diffHint.textContent = d.hint;
+  els.modeHint.textContent = m.hint;
+  els.goalTag.textContent = gameMode === "survival" ? "Endless" : "Goal " + d.goal + "%";
+  els.goalLabel.textContent = gameMode === "survival" ? "Score mode" : "/ " + d.goal + "% goal";
+  els.timerPill.style.display = gameMode === "blitz" ? "inline-flex" : "none";
+  if (state === "idle") {
+    els.ovKicker.textContent = d.label + " · " + m.label;
+    els.ovText.innerHTML = gameMode === "blitz"
+      ? "You have <b>60 seconds</b>. Catch JD keywords, dash past audit lasers, rack up the highest score before the deadline closes."
+      : gameMode === "survival"
+      ? "No finish line. Waves accelerate, audit lasers fire faster, fake referrals multiply. How long can your resume survive?"
+      : "Postings close. Fake referrals bait you. Red ATS audit lasers lock on. Catch JD keywords, press <b>Shift</b> to dash, hit <b>" + d.goal + "%</b> match.";
+  }
+  updateHUD();
+}
+
 function resetRun(newJob){
+  const d = DIFFS[difficulty];
   if (newJob || !jd) generateJD(); else { collected = new Set(); renderJD(); }
-  items = []; particles = []; floaters = [];
-  match = 12; lives = 3; wave = 1; elapsed = 0; spawnT = 0.35; shake = 0;
-  combo = 0; maxCombo = 0; referralsSpawned = 0; winFlash = 0;
+  items = []; particles = []; floaters = []; rings = []; ghosts = [];
+  laser = null; waveBanner.t = 0;
+  match = 12; score = 0; lives = d.lives; maxLives = d.lives;
+  wave = 1; elapsed = 0; timeLeft = 60; lastSecTick = 6;
+  spawnT = 0.35; laserT = d.laserEvery;
+  shake = 0; hitStop = 0; combo = 0; maxCombo = 0; referralsSpawned = 0; winFlash = 0;
+  shield = false; slowT = 0; magnetT = 0;
   stats = freshStats();
-  player.x = player.tx = W/2; player.flash = 0; player.squash = 0; player.tilt = 0;
+  player.x = player.tx = W/2;
+  player.flash = 0; player.squash = 0; player.tilt = 0;
+  player.dashT = 0; player.dashCd = 0; player.invuln = 0;
   els.combo.classList.remove("show");
   setBilluMood("idle");
+  els.feed.innerHTML = "";
+  logEvent("JD loaded: " + jd.role, "info");
+  logEvent("Mode: " + d.label + " / " + MODES[gameMode].label, "");
+  syncModeLabels();
   updateHUD();
+}
+
+function matchGrade(){
+  if (match >= 90) return ["Interview!", "good"];
+  if (match >= 70) return ["Shortlisted", "good"];
+  if (match >= 45) return ["Under review", "mid"];
+  if (match >= 20) return ["Screening", ""];
+  return ["Ghosted", ""];
 }
 
 function updateHUD(){
   els.pct.textContent = Math.round(match);
   els.bar.style.width = clamp(match, 0, 100) + "%";
-  els.lives.textContent = "♥".repeat(Math.max(0, lives)) + "♡".repeat(Math.max(0, 3 - lives));
-  els.lives.style.color = lives > 1 ? "var(--destructive)" : "var(--amber)";
+  const [gTxt, gCls] = matchGrade();
+  els.grade.textContent = gTxt;
+  els.grade.className = "match-grade" + (gCls ? " " + gCls : "");
+  els.lives.textContent = "♥".repeat(Math.max(0, lives)) + "♡".repeat(Math.max(0, maxLives - lives));
+  els.lives.style.color = lives > 1 ? "var(--destructive)" : "var(--amber-solid)";
   els.wave.textContent = wave;
-  els.best.textContent = bestMatch > 0 ? bestMatch + "%" : "—";
+  els.wavePill.textContent = "Wave " + wave;
+  els.comboStat.textContent = "×" + combo;
+  const bestVal = getBest();
+  els.best.textContent = bestVal > 0 ? (gameMode === "classic" ? bestVal + "%" : bestVal) : "—";
+  els.scoreTag.textContent = score + " pts";
+  els.nearMissTag.textContent = (stats.trapsDodged + stats.nearMiss) + " dodged";
+  const bName = BOSS_WAVES[Math.min(BOSS_WAVES.length - 1, wave - 1)];
+  els.bossTitle.textContent = "Wave " + wave + " · " + bName;
+
+  if (gameMode === "blitz") {
+    els.timerPill.textContent = Math.max(0, timeLeft).toFixed(1) + "s";
+    els.timerPill.classList.toggle("urgent", timeLeft <= 10);
+  }
+
+  /* Dash bar */
+  const dashPct = player.dashCd <= 0 ? 100 : clamp((1 - player.dashCd / 2.2) * 100, 0, 100);
+  els.dashBar.style.width = dashPct + "%";
+  els.dashStatus.textContent = player.dashCd <= 0 ? "Ready" : player.dashCd.toFixed(1) + "s";
+
+  /* Active buffs */
+  const buffs = [];
+  if (shield) buffs.push('<span class="buff-pill shield">Shield ×1</span>');
+  if (slowT > 0) buffs.push('<span class="buff-pill">Slow-mo ' + slowT.toFixed(1) + 's</span>');
+  if (magnetT > 0) buffs.push('<span class="buff-pill magnet">Magnet ' + magnetT.toFixed(1) + 's</span>');
+  els.buffList.innerHTML = buffs.length ? buffs.join("") : '<span class="buff-empty">No active buffs</span>';
+
   if (combo >= 2) {
-    els.combo.textContent = "Combo ×" + combo;
+    els.combo.textContent = "Combo ×" + combo + (combo >= 5 ? " 🔥" : "");
     els.combo.classList.add("show");
   } else {
     els.combo.classList.remove("show");
@@ -1589,10 +1581,14 @@ function showOverlay(kicker, title, text, btn, showStats){
   els.statGrid.style.display = showStats ? "grid" : "none";
   if (showStats) {
     const cells = [
-      [Math.round(match) + "%", "Final match"], [elapsed.toFixed(0) + "s", "Time"],
-      [stats.good, "Keywords"], [stats.trapsDodged, "Traps dodged"],
-      ["×" + maxCombo, "Best combo"], [stats.referrals, "Referrals"],
-      [wave, "Wave"], [Math.max(bestMatch, Math.round(match)) + "%", "Best ever"]
+      [Math.round(match) + "%", "Final match"],
+      [score, "Score"],
+      [stats.good, "Keywords"],
+      [stats.trapsDodged, "Dodged"],
+      ["×" + maxCombo, "Best combo"],
+      [stats.nearMiss, "Close calls"],
+      [stats.referrals, "Referrals"],
+      [wave, "Wave"]
     ];
     els.statGrid.innerHTML = cells.map(c => "<div><b>" + c[0] + "</b><span>" + c[1] + "</span></div>").join("");
   }
@@ -1606,24 +1602,23 @@ function startGame(){
   state = "playing";
   els.overlay.classList.add("hidden");
   els.pause.textContent = "Pause";
+  announceWave(1);
   billuSay("idle", BILLU.start, 1800);
-  beep(660,.08,"sine",.05);
+  sfx.click();
 }
 
 function pauseGame(){
   if (state !== "playing") return;
   state = "paused";
   els.pause.textContent = "Resume";
-  showOverlay("Paused", "Scanner on hold.", "Billu is guarding your resume. The ATS waits for no one, except right now.", "Resume", false);
+  showOverlay("Paused", "Scanner on hold.", "Billu is guarding your resume. Press <b>P</b> or <b>Resume</b> to jump back in.", "Resume", false);
 }
-
 function resumeGame(){
   if (state !== "paused") return;
   state = "playing";
   els.pause.textContent = "Pause";
   els.overlay.classList.add("hidden");
 }
-
 function togglePause(){ state === "playing" ? pauseGame() : resumeGame(); }
 
 function triggerNewJd(){
@@ -1631,113 +1626,317 @@ function triggerNewJd(){
   generateJD();
   resetRun(false);
   if (state !== "playing") {
-    showOverlay("Larpathon · A real problem, playable", "Beat the scanner.",
-      "New JD generated. Read it, tailor to it, dodge the traps, hit <b>90% match</b>.", "Start applying", false);
+    showOverlay(DIFFS[difficulty].label + " · " + MODES[gameMode].label, "Fresh JD ready.",
+      "New target skills generated. Tailor fast, dash past audit lasers, hit <b>" + DIFFS[difficulty].goal + "%</b> match.", "Start applying", false);
+  } else {
+    logEvent("Switched JD: " + jd.role, "info");
   }
-  beep(740,.07,"sine",.05);
+  sfx.click();
 }
+
+function triggerDash(dirOverride){
+  if (state !== "playing" || player.dashCd > 0) return;
+  let dir = dirOverride || 0;
+  if (!dir) {
+    if (keys.left) dir = -1;
+    else if (keys.right) dir = 1;
+    else dir = (player.tx >= player.x ? 1 : -1) || 1;
+  }
+  player.dashDir = dir;
+  player.dashT = 0.16;
+  player.dashCd = 2.2;
+  player.invuln = 0.28;
+  player.tx = clamp(player.x + dir * 135, player.w / 2 + 8, W - player.w / 2 - 8);
+  addRing(player.x, player.y, isDark() ? "#60a5fa" : "#1d4ed8", 56);
+  burst(player.x, player.y, isDark() ? "#60a5fa" : "#2370be", 10, 180);
+  sfx.dash();
+  if (Math.random() < 0.35) billuSay("hype", BILLU.dash, 900);
+}
+
+/* ============ UI bindings ============ */
+document.querySelectorAll("[data-diff]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    difficulty = btn.dataset.diff;
+    document.querySelectorAll("[data-diff]").forEach(b => b.classList.toggle("active", b === btn));
+    sfx.click();
+    if (state === "playing") { resetRun(false); announceWave(1); }
+    else syncModeLabels();
+  });
+});
+
+document.querySelectorAll("[data-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    gameMode = btn.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b === btn));
+    sfx.click();
+    if (state === "playing") { resetRun(false); announceWave(1); }
+    else syncModeLabels();
+  });
+});
 
 els.start.addEventListener("click", startGame);
 els.pause.addEventListener("click", togglePause);
+els.dashBtn.addEventListener("click", () => triggerDash());
 els.newJd.addEventListener("click", triggerNewJd);
-els.headerNewJd.addEventListener("click", triggerNewJd);
+els.sideNewJd.addEventListener("click", triggerNewJd);
+els.restart.addEventListener("click", () => { sfx.click(); startGame(); });
 
-/* ---- Spawning & difficulty waves ---- */
-function spawnInterval(){ return Math.max(0.42, 0.95 - (wave - 1) * 0.11); }
-function fallSpeed(){ return 165 + (wave - 1) * 38 + Math.random() * 55; }
-
-function spawn(){
-  const roll = Math.random();
-  let item;
-  if (elapsed > 8 && referralsSpawned < 2 && roll < 0.028) {
-    item = { kind:"referral", label:"★ REFERRAL" };
-    referralsSpawned++;
-  } else if (roll < 0.48) {
-    item = { kind:"good", label:pick(jd.skills) };
-  } else if (roll < 0.70) {
-    let s = pick(SKILL_POOL);
-    if (jd.skills.includes(s)) s = pick(SKILL_POOL.filter(x => !jd.skills.includes(x)));
-    item = { kind:"meh", label:s };
-  } else {
-    item = { kind:"trap", label:pick(TRAPS) };
-  }
-  item.fs = item.label.length > 18 ? 12 : 13.5;
-  ctx.font = "600 " + item.fs + "px \"Geist Mono\", ui-monospace, monospace";
-  item.w = Math.min(W - 24, Math.ceil(ctx.measureText(item.label).width) + 34);
-  item.h = 34;
-  item.x = 12 + Math.random() * Math.max(10, W - item.w - 24);
-  item.y = -44;
-  item.vy = fallSpeed();
-  item.vx = (Math.random() - 0.5) * 26;
-  item.rot = (Math.random() - 0.5) * 0.05;
-  item.age = 0;
-  item.phase = Math.random() * Math.PI * 2;
-  items.push(item);
-}
-
-function burst(x, y, color, n, power){
+/* ============ VFX Helpers ============ */
+function burst(x, y, color, n, power, shape){
   for (let i = 0; i < (n || 14); i++) {
+    const a = Math.random() * Math.PI * 2;
+    const spd = (0.35 + Math.random() * 0.75) * (power || 260);
     particles.push({
       x, y,
-      vx:(Math.random()-0.5)*(power||240),
-      vy:(Math.random()-0.9)*(power||240),
-      life:0.5+Math.random()*0.32,
+      vx: Math.cos(a) * spd,
+      vy: Math.sin(a) * spd - 60,
+      life: 0.45 + Math.random() * 0.38,
+      maxLife: 0.85,
       color,
-      r:2+Math.random()*2.5
+      r: 2 + Math.random() * 3,
+      shape: shape || (Math.random() < 0.35 ? "rect" : "circle"),
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 10
     });
   }
 }
 
-function floater(x, y, text, color, big){
-  floaters.push({ x:clamp(x, 82, W-82), y, text, color, life:1.05, big:!!big });
+function addRing(x, y, color, maxR){
+  rings.push({ x, y, r: 10, maxR: maxR || 90, life: 0.38, maxLife: 0.38, color });
 }
 
+function floater(x, y, text, color, big){
+  floaters.push({ x: clamp(x, 86, W - 86), y, text, color, life: 1.05, big: !!big });
+}
+
+function announceWave(w){
+  waveBanner = {
+    text: "WAVE " + w,
+    sub: BOSS_WAVES[Math.min(BOSS_WAVES.length - 1, w - 1)],
+    t: 2.1
+  };
+}
+
+/* ============ Spawning ============ */
+function spawn(){
+  const d = DIFFS[difficulty];
+  const roll = Math.random();
+  let item;
+
+  if (roll < 0.026 && elapsed > 10 && !shield) {
+    item = { kind:"shield", label:"SHIELD" };
+  } else if (roll < 0.048 && elapsed > 12 && slowT <= 0) {
+    item = { kind:"slow", label:"HR LUNCH (SLOW)" };
+  } else if (roll < 0.070 && elapsed > 10 && magnetT <= 0) {
+    item = { kind:"magnet", label:"AI MAGNET" };
+  } else if (roll < 0.095 && elapsed > 7 && referralsSpawned < (difficulty === "faang" ? 2 : 3)) {
+    item = { kind:"referral", label:"★ REFERRAL" };
+    referralsSpawned++;
+  } else if (roll < 0.095 + d.fakeRefChance && wave >= 1 && elapsed > 5) {
+    /* Sneaky fake referral that starts gold and flips to a red trap mid-fall! */
+    item = { kind:"fakeref", label:"★ REFERRAL?", flipped:false, flipAt: 0.65 + Math.random() * 0.45 };
+  } else if (roll < 0.095 + d.fakeRefChance + d.trapChance) {
+    item = { kind:"trap", label:pick(TRAPS) };
+  } else if (roll < 0.095 + d.fakeRefChance + d.trapChance + 0.14) {
+    let s = pick(SKILL_POOL);
+    if (jd.skills.includes(s)) s = pick(SKILL_POOL.filter(x => !jd.skills.includes(x)));
+    item = { kind:"meh", label:s };
+  } else {
+    item = { kind:"good", label:pick(jd.skills) };
+  }
+
+  item.fs = item.label.length > 16 ? 12 : 13.5;
+  ctx.font = "600 " + item.fs + "px \"Geist Mono\", ui-monospace, monospace";
+  item.w = Math.min(W - 28, Math.ceil(ctx.measureText(item.label).width) + 34);
+  item.h = 34;
+  item.x = 14 + Math.random() * Math.max(10, W - item.w - 28);
+  item.y = -44;
+  item.vy = d.baseSpeed + (wave - 1) * d.waveSpeed + Math.random() * 55;
+  item.vx = (Math.random() - 0.5) * (difficulty === "faang" ? 64 : 36);
+  item.sway = Math.random() < d.swayChance ? (25 + Math.random() * 42) : 0;
+  item.swayFreq = 2 + Math.random() * 2.2;
+  item.rot = (Math.random() - 0.5) * 0.05;
+  item.age = 0;
+  item.phase = Math.random() * Math.PI * 2;
+  item.nearMissed = false;
+  items.push(item);
+}
+
+function spawnLaser(){
+  const margin = 65;
+  const x = margin + Math.random() * (W - margin * 2);
+  laser = {
+    x,
+    w: difficulty === "faang" ? 56 : 46,
+    phase: "warn",
+    t: difficulty === "faang" ? 0.9 : 1.15,
+    fireDur: difficulty === "faang" ? 0.72 : 0.62,
+    hit: false
+  };
+  sfx.laserWarn();
+  billuSay("shock", BILLU.laser, 1100);
+  logEvent("ATS audit laser locking on!", "bad");
+}
+
+/* ============ Update Loop ============ */
 function update(dt){
+  if (hitStop > 0) { hitStop -= dt; stepFx(dt * 0.25); return; }
+
+  const d = DIFFS[difficulty];
   elapsed += dt;
-  const newWave = 1 + Math.floor(elapsed / 16);
+  const slowScale = slowT > 0 ? 0.46 : 1;
+
+  if (slowT > 0) slowT = Math.max(0, slowT - dt);
+  if (magnetT > 0) magnetT = Math.max(0, magnetT - dt);
+  if (waveBanner.t > 0) waveBanner.t = Math.max(0, waveBanner.t - dt);
+
+  if (gameMode === "blitz") {
+    timeLeft -= dt;
+    if (timeLeft <= 5 && Math.ceil(timeLeft) < lastSecTick && timeLeft > 0) {
+      lastSecTick = Math.ceil(timeLeft);
+      sfx.tick();
+    }
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      endGame(match >= d.goal);
+      return;
+    }
+  }
+
+  const newWave = 1 + Math.floor(elapsed / d.waveLen);
   if (newWave !== wave) {
     wave = newWave;
-    floater(W/2, 110, "Wave " + wave + ": scanner speeds up!", isDark() ? "#fbbf24" : "#d97706", true);
+    announceWave(wave);
     billuSay("hype", BILLU.wave, 1500);
+    logEvent("Wave " + wave + ": " + BOSS_WAVES[Math.min(BOSS_WAVES.length - 1, wave - 1)], "info");
     sfx.wave();
     updateHUD();
   }
 
-  spawnT -= dt;
+  /* Spawn items */
+  spawnT -= dt * slowScale;
   if (spawnT <= 0) {
     spawn();
-    spawnT = spawnInterval() * (0.8 + Math.random() * 0.45);
+    const interval = Math.max(d.minInterval, d.baseInterval - (wave - 1) * 0.085);
+    spawnT = interval * (0.76 + Math.random() * 0.44);
   }
 
-  const speed = 430;
-  if (keys.left) player.tx -= speed * dt;
-  if (keys.right) player.tx += speed * dt;
-  player.tx = clamp(player.tx, player.w / 2 + 6, W - player.w / 2 - 6);
+  /* Boss audit laser */
+  if (!laser) {
+    laserT -= dt;
+    if (laserT <= 0 && elapsed > 6) {
+      spawnLaser();
+      laserT = Math.max(4.5, d.laserEvery - (wave - 1) * 0.55);
+    }
+  } else {
+    laser.t -= dt;
+    if (laser.phase === "warn" && laser.t <= 0) {
+      laser.phase = "fire";
+      laser.t = laser.fireDur;
+      sfx.laserFire();
+      shake = reducedMotion() ? 0 : 9;
+    } else if (laser.phase === "fire") {
+      if (!laser.hit && player.invuln <= 0) {
+        const hitBeam = Math.abs(player.x - laser.x) < (laser.w / 2 + player.w / 2 - 12);
+        if (hitBeam) {
+          laser.hit = true;
+          takeDamage("AUDIT LASER", laser.x, player.y - 30);
+        }
+      }
+      if (laser.t <= 0) {
+        if (!laser.hit) {
+          score += 60;
+          floater(laser.x, player.y - 50, "LASER DODGED +60", isDark() ? "#38bdf8" : "#0369a1");
+          stats.nearMiss++;
+        }
+        laser = null;
+      }
+    }
+  }
+
+  /* Player movement & dash */
+  const moveSpeed = 460;
+  if (keys.left) player.tx -= moveSpeed * dt;
+  if (keys.right) player.tx += moveSpeed * dt;
+  player.tx = clamp(player.tx, player.w / 2 + 8, W - player.w / 2 - 8);
+
   const prevX = player.x;
-  player.x += (player.tx - player.x) * Math.min(1, dt * 14);
+  const followRate = player.dashT > 0 ? 28 : 15;
+  player.x += (player.tx - player.x) * Math.min(1, dt * followRate);
   player.vx = dt > 0 ? (player.x - prevX) / dt : 0;
-  player.tilt += (clamp(player.vx / 2600, -0.15, 0.15) - player.tilt) * Math.min(1, dt * 10);
+  player.tilt += (clamp(player.vx / 2300, -0.22, 0.22) - player.tilt) * Math.min(1, dt * 11);
+
+  if (player.dashT > 0) {
+    player.dashT = Math.max(0, player.dashT - dt);
+    ghosts.push({ x: player.x, y: player.y, tilt: player.tilt, life: 0.24, maxLife: 0.24 });
+  }
+  if (player.dashCd > 0) player.dashCd = Math.max(0, player.dashCd - dt);
+  if (player.invuln > 0) player.invuln = Math.max(0, player.invuln - dt);
   if (player.flash > 0) player.flash -= dt;
   if (player.squash > 0) player.squash -= dt;
-  if (shake > 0) shake = Math.max(0, shake - dt * 26);
+  if (shake > 0) shake = Math.max(0, shake - dt * 28);
 
+  /* Update items */
   const px = player.x - player.w / 2, py = player.y - player.h / 2;
   items = items.filter(it => {
-    it.age += dt;
-    it.y += it.vy * dt;
-    it.x += it.vx * dt;
-    if (it.x < 6 || it.x + it.w > W - 6) it.vx *= -1;
+    const stepDt = dt * slowScale;
+    it.age += stepDt;
+    it.y += it.vy * stepDt;
+    it.x += it.vx * stepDt;
+    if (it.sway) it.x += Math.sin(it.age * it.swayFreq + it.phase) * it.sway * stepDt;
+    if (it.x < 8) { it.x = 8; it.vx = Math.abs(it.vx); }
+    if (it.x + it.w > W - 8) { it.x = W - 8 - it.w; it.vx = -Math.abs(it.vx); }
+
+    /* Fake referral flips into a red scam trap mid-fall */
+    if (it.kind === "fakeref" && !it.flipped && it.age >= it.flipAt) {
+      it.flipped = true;
+      it.label = "FAKE REFERRAL!";
+      ctx.font = "600 " + it.fs + "px \"Geist Mono\", ui-monospace, monospace";
+      it.w = Math.min(W - 28, Math.ceil(ctx.measureText(it.label).width) + 34);
+      burst(it.x + it.w / 2, it.y + it.h / 2, "#dc2626", 12, 160);
+      addRing(it.x + it.w / 2, it.y + it.h / 2, "#dc2626", 46);
+      sfx.fakeFlip();
+      if (Math.random() < 0.5) billuSay("shock", BILLU.fake, 1100);
+    }
+
+    /* Magnet pulls green JD keywords smoothly */
+    if (magnetT > 0 && it.kind === "good" && it.y > 40 && it.y < player.y + 40) {
+      const dx = player.x - (it.x + it.w / 2);
+      const dy = player.y - (it.y + it.h / 2);
+      const dist = Math.hypot(dx, dy) || 1;
+      if (dist < 260) {
+        it.x += (dx / dist) * 340 * dt;
+        it.y += (dy / dist) * 200 * dt;
+      }
+    }
+
     const hit = it.x < px + player.w - 8 && it.x + it.w > px + 8 &&
                 it.y < py + player.h - 10 && it.y + it.h > py + 14;
+
+    const isHarmful = it.kind === "trap" || (it.kind === "fakeref" && it.flipped);
+    if (!hit && isHarmful && !it.nearMissed && it.y > py && it.y < py + player.h) {
+      const gap = Math.min(Math.abs(it.x - (px + player.w)), Math.abs((it.x + it.w) - px));
+      if (gap < 28) {
+        it.nearMissed = true;
+        stats.nearMiss++;
+        score += 25;
+        floater(player.x, player.y - 54, "CLOSE CALL +25", isDark() ? "#38bdf8" : "#0369a1");
+        sfx.nearMiss();
+        if (Math.random() < 0.35) billuSay("hype", BILLU.near, 900);
+      }
+    }
+
     if (hit) { onCatch(it); return false; }
+
     if (it.y > H + 50) {
       if (it.kind === "good") {
-        match = Math.max(0, match - 2);
+        match = Math.max(0, match - (difficulty === "faang" ? 3 : 2));
         combo = 0;
-        floater(it.x + it.w / 2, H - 46, "missed -2%", isDark() ? "#a1a1aa" : "#666666");
-        updateHUD();
-      } else if (it.kind === "trap") {
+        floater(it.x + it.w / 2, H - 46, "missed", isDark() ? "#a1a1aa" : "#62626b");
+      } else if (isHarmful) {
         stats.trapsDodged++;
+        if (it.kind === "fakeref") stats.fakesAvoided++;
+        score += 10;
       }
       return false;
     }
@@ -1745,109 +1944,200 @@ function update(dt){
   });
 
   stepFx(dt);
+  updateHUD();
 }
 
 function stepFx(dt){
-  particles = particles.filter(p => { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; return p.life > 0; });
-  floaters = floaters.filter(f => { f.life -= dt; f.y -= 44 * dt; return f.life > 0; });
-  specks.forEach(s => { s.y += s.s * dt; if (s.y > H + 4) { s.y = -4; s.x = Math.random() * W; } });
+  particles = particles.filter(p => {
+    p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt;
+    p.vy += 480 * dt; p.rot += p.vr * dt;
+    return p.life > 0;
+  });
+  rings = rings.filter(r => {
+    r.life -= dt;
+    r.r += (r.maxR - r.r) * Math.min(1, dt * 11);
+    return r.life > 0;
+  });
+  ghosts = ghosts.filter(g => { g.life -= dt; return g.life > 0; });
+  floaters = floaters.filter(f => { f.life -= dt; f.y -= 48 * dt; return f.life > 0; });
+  specks.forEach(s => { s.y += s.s * (slowT > 0 ? 0.35 : 1) * dt; if (s.y > H + 4) { s.y = -4; s.x = Math.random() * W; } });
   if (winFlash > 0) winFlash = Math.max(0, winFlash - dt * 0.9);
+}
+
+function takeDamage(label, x, y){
+  const dark = isDark();
+  if (player.invuln > 0) {
+    floater(x, y - 24, "DASHED!", dark ? "#60a5fa" : "#1d4ed8", true);
+    score += 40;
+    return;
+  }
+  if (shield) {
+    shield = false;
+    player.invuln = 0.65;
+    hitStop = 0.04;
+    shake = reducedMotion() ? 0 : 7;
+    addRing(player.x, player.y, "#f59e0b", 96);
+    burst(x, y, "#fbbf24", 26, 300);
+    floater(x, y - 28, "SHIELD BLOCKED!", dark ? "#fcd34d" : "#b45309", true);
+    logEvent("Coffee shield absorbed " + label, "gold");
+    billuSay("hype", BILLU.shield, 1200);
+    sfx.shieldBreak();
+    return;
+  }
+  lives -= 1;
+  match = Math.max(0, match - (difficulty === "faang" ? 7 : 5));
+  combo = 0;
+  stats.trapsHit++;
+  player.flash = 0.55;
+  player.invuln = 0.5;
+  hitStop = 0.045;
+  shake = reducedMotion() ? 0 : 11;
+  addRing(x, y, "#dc2626", 82);
+  burst(x, y, dark ? "#f87171" : "#dc2626", 24, 300);
+  floater(x, y - 26, label + " -1 ♥", dark ? "#f87171" : "#dc2626", true);
+  floater(x, y - 50, pick(TRAP_QUIPS), dark ? "#fecaca" : "#7f1d1d");
+  logEvent("Hit by " + label, "bad");
+  billuSay("shock", BILLU.trap, 1400);
+  sfx.hit();
+  if (lives <= 0) endGame(false);
 }
 
 function onCatch(it){
   const cx = it.x + it.w / 2, cy = it.y + it.h / 2;
   const dark = isDark();
+  const d = DIFFS[difficulty];
+
   if (it.kind === "good") {
     const first = !collected.has(it.label);
     collected.add(it.label);
     renderJD();
     combo++;
     maxCombo = Math.max(maxCombo, combo);
-    const bonus = combo >= 3 ? 1 : 0;
+    const bonus = combo >= 5 ? 2 : (combo >= 3 ? 1 : 0);
     const gain = (first ? 8 : 6) + bonus;
     match = Math.min(100, match + gain);
+    score += 50 + combo * 15;
     stats.good++;
     player.squash = 0.18;
-    burst(cx, cy, dark ? "#34d399" : "#16a34a", 15);
+    burst(cx, cy, dark ? "#34d399" : "#16a34a", 16);
+    addRing(cx, cy, dark ? "#34d399" : "#16a34a", 50);
     floater(cx, cy - 26, "+" + gain + "% " + it.label, dark ? "#34d399" : "#15803d", combo >= 3);
     floater(cx, cy - 46, pick(GOOD_QUIPS), dark ? "#a7f3d0" : "#166534");
-    if (combo >= 3) billuSay("hype", BILLU.combo, 1400);
-    else if (Math.random() < 0.45) billuSay("idle", BILLU.good, 1200);
+    logEvent("Caught " + it.label + " (+" + gain + "%)", "good");
+    if (combo >= 3) billuSay("hype", BILLU.combo, 1300);
+    else if (Math.random() < 0.4) billuSay("idle", BILLU.good, 1100);
     sfx.good(combo);
   } else if (it.kind === "meh") {
     match = Math.min(100, match + 1);
+    score += 10;
     combo = 0;
     stats.meh++;
     burst(cx, cy, dark ? "#71717a" : "#a1a1aa", 7);
-    floater(cx, cy - 26, "+1% · " + pick(MEH_QUIPS), dark ? "#d4d4d8" : "#52525b");
-    if (Math.random() < 0.35) billuSay("idle", BILLU.meh, 1200);
+    floater(cx, cy - 24, "+1% · " + pick(MEH_QUIPS), dark ? "#d4d4d8" : "#52525b");
     sfx.meh();
-  } else if (it.kind === "referral") {
+  } else if (it.kind === "shield") {
+    shield = true;
+    score += 75;
+    addRing(cx, cy, "#f59e0b", 76);
+    burst(cx, cy, "#fbbf24", 20);
+    floater(cx, cy - 26, "SHIELD READY!", dark ? "#fcd34d" : "#b45309", true);
+    logEvent("Picked up Coffee Shield!", "gold");
+    billuSay("hype", BILLU.shield, 1200);
+    sfx.shieldUp();
+  } else if (it.kind === "slow") {
+    slowT = 5.2;
+    score += 75;
+    addRing(cx, cy, "#38bdf8", 90);
+    burst(cx, cy, "#38bdf8", 22);
+    floater(cx, cy - 26, "HR LUNCH: SLOW-MO!", dark ? "#38bdf8" : "#0369a1", true);
+    logEvent("HR lunch break! Slow-mo 5s", "info");
+    billuSay("hype", BILLU.slow, 1400);
+    sfx.slowMo();
+  } else if (it.kind === "magnet") {
+    magnetT = 5.2;
+    score += 75;
+    addRing(cx, cy, "#a78bfa", 90);
+    burst(cx, cy, "#a78bfa", 22);
+    floater(cx, cy - 26, "AI TAILOR MAGNET!", dark ? "#a78bfa" : "#6d28d9", true);
+    logEvent("AI Tailor Magnet active 5s", "info");
+    billuSay("hype", BILLU.magnet, 1400);
+    sfx.magnet();
+  } else if (it.kind === "referral" || (it.kind === "fakeref" && !it.flipped)) {
     match = Math.min(100, match + 15);
+    score += 250;
     stats.referrals++;
-    player.squash = 0.25;
+    player.squash = 0.26;
+    hitStop = 0.04;
     let cleared = 0;
-    items.forEach(o => { if (o.kind === "trap") { cleared++; burst(o.x + o.w / 2, o.y + o.h / 2, dark ? "#fcd34d" : "#d97706", 11); } });
-    items = items.filter(o => o.kind !== "trap");
-    burst(cx, cy, dark ? "#fcd34d" : "#d97706", 30, 320);
-    floater(cx, cy - 28, "★ Referral +15%", dark ? "#fcd34d" : "#b45309", true);
-    floater(cx, cy - 52, cleared ? "ATS bypassed · " + cleared + " traps cleared" : "ATS bypassed.", dark ? "#fde68a" : "#92400e");
-    billuSay("win", BILLU.referral, 2000);
+    items.forEach(o => {
+      if (o.kind === "trap" || (o.kind === "fakeref" && o.flipped)) {
+        cleared++;
+        burst(o.x + o.w / 2, o.y + o.h / 2, dark ? "#fcd34d" : "#d97706", 12, 260);
+      }
+    });
+    items = items.filter(o => o.kind !== "trap" && !(o.kind === "fakeref" && o.flipped));
+    addRing(cx, cy, "#f59e0b", 130);
+    burst(cx, cy, dark ? "#fcd34d" : "#d97706", 34, 340);
+    floater(cx, cy - 28, "★ REFERRAL +15%!", dark ? "#fcd34d" : "#b45309", true);
+    floater(cx, cy - 52, cleared ? cleared + " traps wiped!" : "ATS bypassed.", dark ? "#fde68a" : "#92400e");
+    logEvent("REFERRAL! +15% & wiped " + cleared + " traps", "gold");
+    billuSay("win", BILLU.referral, 1900);
     sfx.referral();
   } else {
-    lives -= 1;
-    match = Math.max(0, match - 5);
-    combo = 0;
-    stats.trapsHit++;
-    player.flash = 0.45;
-    shake = 8;
-    burst(cx, cy, dark ? "#f87171" : "#dc2626", 18);
-    floater(cx, cy - 26, it.label + " -1 ♥", dark ? "#f87171" : "#dc2626", true);
-    floater(cx, cy - 48, pick(TRAP_QUIPS), dark ? "#fecaca" : "#991b1b");
-    billuSay("shock", BILLU.trap, 1400);
-    sfx.hit();
+    takeDamage(it.label, cx, cy);
+    return;
   }
-  stats.best = Math.max(stats.best, match);
-  updateHUD();
-  if (match >= 90) endGame(true);
-  else if (lives <= 0) endGame(false);
+
+  if (gameMode === "classic" && match >= d.goal) endGame(true);
+  else if (gameMode === "blitz" && match >= 100) {
+    score += 400;
+    match = 20;
+    generateJD();
+    floater(W / 2, H / 2 - 40, "OVERQUALIFIED +400!", dark ? "#fcd34d" : "#b45309", true);
+    logEvent("100% cleared! Bonus JD +400 pts", "gold");
+    sfx.referral();
+  }
 }
 
 function endGame(won){
   state = won ? "won" : "lost";
   combo = 0;
-  els.combo.classList.remove("show");
-  bestMatch = Math.max(bestMatch, Math.round(match));
-  try { localStorage.setItem("atsBest", String(bestMatch)); } catch (e) {}
+  laser = null;
+  const saveMetric = gameMode === "classic" ? Math.round(match) : score;
+  if (saveMetric > getBest()) saveBest(saveMetric);
   updateHUD();
   if (won) {
     sfx.win();
     winFlash = 1;
-    burst(player.x, player.y - 60, "#2370be", 36, 320);
-    burst(player.x, player.y - 60, "#16a34a", 36, 320);
-    burst(player.x, player.y - 120, "#d87652", 26, 280);
+    for (let i = 0; i < 4; i++) {
+      burst(W * (0.2 + i * 0.2), H * 0.42, ["#16a34a","#2370be","#f59e0b","#d87652"][i], 28, 360, "rect");
+    }
     billuSay("win", BILLU.win, 2600);
+    logEvent("INTERVIEW UNLOCKED!", "good");
   } else {
     sfx.lose();
-    shake = 10;
+    shake = reducedMotion() ? 0 : 12;
     billuSay("sad", BILLU.lose, 2600);
+    logEvent("Rejected by ATS.", "bad");
   }
-  const jdLine = "JD: <b>" + jd.role + "</b> (" + jd.skills.join(", ") + ")";
+  const d = DIFFS[difficulty];
   clearTimeout(endTimer);
   endTimer = setTimeout(() => {
     if (won) {
-      showOverlay("Interview unlocked", "You beat the scanner.",
-        "HR might still ghost you later, but today you win. You tailored to the JD, dodged the traps, and a human will finally read this resume.<br>" + jdLine,
+      showOverlay("Interview unlocked", "You beat the scanner!",
+        "HR might still ghost you later, but today you cooked. Cleared <b>" + jd.role + "</b> on <b>" + d.label + "</b>.",
         "Apply to next JD", true);
     } else {
-      showOverlay("Rejected by ATS", "The scanner wins this time.",
-        "No human was involved in this decision. Tailor harder: only the green JD keywords move the needle.<br>" + jdLine,
+      showOverlay(gameMode === "survival" ? "Run ended" : "Rejected by ATS",
+        gameMode === "survival" ? "Survived " + wave + " waves." : "The scanner wins this time.",
+        "No human was involved in this decision. Use <b>Shift</b> to dash through audit lasers and dodge fake referrals.",
         "Tailor & retry", true);
     }
     generateJD();
-  }, won ? 850 : 650);
+  }, won ? 900 : 680);
 }
 
+/* ============ Rendering ============ */
 function rr(x, y, w, h, r){
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -1863,88 +2153,139 @@ function draw(){
   ctx.save();
   if (shake > 0) ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
 
-  /* Clean drafting paper (light) or obsidian slate (dark) */
-  ctx.fillStyle = dark ? "#101114" : "#fbfcfd";
-  ctx.fillRect(-14, -14, W + 28, H + 28);
+  /* Background */
+  ctx.fillStyle = dark ? "#0c0d10" : "#fbfcfd";
+  ctx.fillRect(-16, -16, W + 32, H + 32);
 
-  /* Subtle dot grid inside canvas matching site gutters */
+  /* Dot grid */
   ctx.fillStyle = dark ? "rgba(161,161,170,0.14)" : "rgba(100,116,139,0.18)";
-  for (let gx = 20; gx < W; gx += 26) {
-    for (let gy = 20; gy < H; gy += 26) {
-      ctx.fillRect(gx, gy, 1.5, 1.5);
-    }
+  for (let gx = 20; gx < W; gx += 28) {
+    for (let gy = 20; gy < H; gy += 28) ctx.fillRect(gx, gy, 1.5, 1.5);
   }
 
-  /* Falling subtle specks */
-  ctx.fillStyle = dark ? "rgba(96,165,250,0.22)" : "rgba(35,112,190,0.15)";
+  /* Falling ambient specks */
+  ctx.fillStyle = dark ? "rgba(96,165,250,0.22)" : "rgba(35,112,190,0.16)";
   specks.forEach(s => {
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
   });
 
-  /* Subtle dashed registration corner brackets */
-  ctx.strokeStyle = dark ? "rgba(96,165,250,0.4)" : "rgba(35,112,190,0.38)";
-  ctx.lineWidth = 2;
-  ctx.lineCap = "round";
+  /* Subtle corner brackets */
+  ctx.strokeStyle = dark ? "rgba(96,165,250,0.42)" : "rgba(35,112,190,0.38)";
+  ctx.lineWidth = 2; ctx.lineCap = "round";
   [[14,14,1,1],[W-14,14,-1,1],[14,H-14,1,-1],[W-14,H-14,-1,-1]].forEach(c => {
     ctx.beginPath();
-    ctx.moveTo(c[0] + 18 * c[2], c[1]);
-    ctx.lineTo(c[0], c[1]);
-    ctx.lineTo(c[0], c[1] + 18 * c[3]);
+    ctx.moveTo(c[0]+18*c[2], c[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(c[0], c[1]+18*c[3]);
     ctx.stroke();
   });
 
-  /* Scanner beam */
+  /* Slow horizontal ambient scanner line */
   const scanY = ((performance.now() / 13) % (H + 160)) - 80;
   const sg = ctx.createLinearGradient(0, scanY - 46, 0, scanY + 46);
-  if (dark) {
-    sg.addColorStop(0, "rgba(84,156,232,0)");
-    sg.addColorStop(0.5, "rgba(84,156,232,0.14)");
-    sg.addColorStop(1, "rgba(84,156,232,0)");
-  } else {
-    sg.addColorStop(0, "rgba(35,112,190,0)");
-    sg.addColorStop(0.5, "rgba(35,112,190,0.09)");
-    sg.addColorStop(1, "rgba(35,112,190,0)");
-  }
-  ctx.fillStyle = sg;
-  ctx.fillRect(0, scanY - 46, W, 92);
-  ctx.fillStyle = dark ? "rgba(142,196,232,0.5)" : "rgba(35,112,190,0.38)";
+  sg.addColorStop(0, "rgba(56,189,248,0)");
+  sg.addColorStop(0.5, dark ? "rgba(84,156,232,0.13)" : "rgba(35,112,190,0.08)");
+  sg.addColorStop(1, "rgba(56,189,248,0)");
+  ctx.fillStyle = sg; ctx.fillRect(0, scanY - 46, W, 92);
+  ctx.fillStyle = dark ? "rgba(142,196,232,0.42)" : "rgba(35,112,190,0.32)";
   ctx.fillRect(0, scanY, W, 1.5);
 
-  /* Falling keyword & trap pills */
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
+  /* Vertical ATS Audit Laser Beam */
+  if (laser) {
+    if (laser.phase === "warn") {
+      const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 45);
+      ctx.fillStyle = "rgba(220,38,38," + (0.06 + pulse * 0.1).toFixed(3) + ")";
+      ctx.fillRect(laser.x - laser.w / 2, 0, laser.w, H);
+      ctx.save();
+      ctx.setLineDash([8, 7]);
+      ctx.strokeStyle = "rgba(248,113,113," + (0.5 + pulse * 0.5).toFixed(3) + ")";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(laser.x - laser.w / 2, 0); ctx.lineTo(laser.x - laser.w / 2, H);
+      ctx.moveTo(laser.x + laser.w / 2, 0); ctx.lineTo(laser.x + laser.w / 2, H);
+      ctx.stroke();
+      ctx.restore();
+      ctx.font = "700 12px \"Geist Mono\", ui-monospace, monospace";
+      ctx.fillStyle = dark ? "#f87171" : "#dc2626";
+      ctx.textAlign = "center";
+      ctx.fillText("⚠ AUDIT", laser.x, 42);
+    } else {
+      const lg = ctx.createLinearGradient(laser.x - laser.w / 2, 0, laser.x + laser.w / 2, 0);
+      lg.addColorStop(0, "rgba(220,38,38,0)");
+      lg.addColorStop(0.25, "rgba(239,68,68,0.85)");
+      lg.addColorStop(0.5, "rgba(255,240,240,0.98)");
+      lg.addColorStop(0.75, "rgba(239,68,68,0.85)");
+      lg.addColorStop(1, "rgba(220,38,38,0)");
+      ctx.fillStyle = lg;
+      ctx.fillRect(laser.x - laser.w / 2, 0, laser.w, H);
+    }
+  }
+
+  /* Expanding shockwave rings */
+  rings.forEach(r => {
+    ctx.globalAlpha = clamp(r.life / r.maxLife, 0, 1) * 0.7;
+    ctx.strokeStyle = r.color;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
+
+  /* Dash ghost afterimages */
+  ghosts.forEach(g => {
+    ctx.save();
+    ctx.globalAlpha = (g.life / g.maxLife) * 0.32;
+    ctx.translate(g.x, g.y);
+    ctx.rotate(g.tilt);
+    rr(-player.w / 2, -player.h / 2, player.w, player.h, 8);
+    ctx.fillStyle = dark ? "#60a5fa" : "#1d4ed8";
+    ctx.fill();
+    ctx.restore();
+  });
+  ctx.globalAlpha = 1;
+
+  /* Falling items */
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
   items.forEach(it => {
-    const pop = easeOutBack(clamp(it.age / 0.18, 0, 1));
-    const wob = Math.sin(performance.now() / 280 + it.phase) * 0.02;
+    const pop = easeOutBack(clamp(it.age / 0.16, 0, 1));
+    const wob = Math.sin(performance.now() / 250 + it.phase) * 0.025;
+    const drawKind = (it.kind === "fakeref") ? (it.flipped ? "trap" : "referral") : it.kind;
     ctx.save();
     ctx.translate(it.x + it.w / 2, it.y + it.h / 2);
     ctx.rotate(it.rot + wob);
     ctx.scale(pop, pop);
 
-    const palette = dark ? {
-      good:     { bg:"#0e2a20", bd:"#34d399", tx:"#a7f3d0", icon:"✓ " },
-      meh:      { bg:"#202024", bd:"#52525b", tx:"#d4d4d8", icon:"" },
-      trap:     { bg:"#321417", bd:"#f87171", tx:"#fecaca", icon:"! " },
-      referral: { bg:"#332609", bd:"#fcd34d", tx:"#fef08a", icon:"" }
+    const pal = dark ? {
+      good:     { bg:"#0d2d22", bd:"#34d399", tx:"#a7f3d0", icon:"✓ " },
+      meh:      { bg:"#202026", bd:"#52525b", tx:"#d4d4d8", icon:"" },
+      trap:     { bg:"#341216", bd:"#f87171", tx:"#fecaca", icon:"! " },
+      referral: { bg:"#362709", bd:"#fcd34d", tx:"#fef08a", icon:"" },
+      shield:   { bg:"#2e2408", bd:"#fbbf24", tx:"#fde68a", icon:"🛡 " },
+      slow:     { bg:"#0c2538", bd:"#38bdf8", tx:"#bae6fd", icon:"⏳ " },
+      magnet:   { bg:"#23153d", bd:"#a78bfa", tx:"#ddd6fe", icon:"🧲 " }
     } : {
       good:     { bg:"#f0fdf4", bd:"#16a34a", tx:"#14532d", icon:"✓ " },
       meh:      { bg:"#f4f4f5", bd:"#a1a1aa", tx:"#3f3f46", icon:"" },
       trap:     { bg:"#fef2f2", bd:"#dc2626", tx:"#7f1d1d", icon:"! " },
-      referral: { bg:"#fffbeb", bd:"#d97706", tx:"#78350f", icon:"" }
+      referral: { bg:"#fffbeb", bd:"#d97706", tx:"#78350f", icon:"" },
+      shield:   { bg:"#fffbeb", bd:"#d97706", tx:"#92400e", icon:"🛡 " },
+      slow:     { bg:"#f0f9ff", bd:"#0284c7", tx:"#075985", icon:"⏳ " },
+      magnet:   { bg:"#f5f3ff", bd:"#7c3aed", tx:"#4c1d95", icon:"🧲 " }
     };
-    const st = palette[it.kind];
+    const st = pal[drawKind];
 
-    ctx.shadowColor = dark ? "rgba(0,0,0,0.45)" : "rgba(15,23,42,0.08)";
-    ctx.shadowBlur = 10;
+    ctx.shadowColor = dark ? "rgba(0,0,0,0.45)" : "rgba(15,23,42,0.09)";
+    ctx.shadowBlur = drawKind === "referral" || drawKind === "magnet" || drawKind === "slow" ? 16 : 9;
     ctx.shadowOffsetY = 3;
     rr(-it.w / 2, -it.h / 2, it.w, it.h, 17);
     ctx.fillStyle = st.bg;
     ctx.fill();
     ctx.shadowColor = "transparent";
     ctx.strokeStyle = st.bd;
-    ctx.lineWidth = it.kind === "referral" ? 2 : 1.4;
+    ctx.lineWidth = (drawKind === "referral" || drawKind === "shield" || drawKind === "slow" || drawKind === "magnet") ? 2 : 1.5;
+    if (it.kind === "fakeref" && !it.flipped) {
+      /* Subtle flicker tell for sharp-eyed players! */
+      if (Math.floor(performance.now() / 110) % 2 === 0) ctx.strokeStyle = "#ef4444";
+    }
     ctx.stroke();
 
     ctx.fillStyle = st.tx;
@@ -1955,20 +2296,23 @@ function draw(){
 
   /* Particles */
   particles.forEach(p => {
-    ctx.globalAlpha = clamp(p.life * 1.6, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = clamp(p.life / 0.55, 0, 1);
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
     ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
+    if (p.shape === "rect") ctx.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2);
+    else { ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
   });
   ctx.globalAlpha = 1;
 
   /* Floaters */
   floaters.forEach(f => {
     ctx.globalAlpha = clamp(f.life * 1.8, 0, 1);
-    ctx.font = (f.big ? "600 15px " : "500 12.5px ") + "\"Geist Mono\", ui-monospace, monospace";
+    ctx.font = (f.big ? "700 15.5px " : "600 12.5px ") + "\"Geist Mono\", ui-monospace, monospace";
     ctx.lineWidth = 3.5;
-    ctx.strokeStyle = dark ? "rgba(16,17,20,0.85)" : "rgba(255,255,255,0.92)";
+    ctx.strokeStyle = dark ? "rgba(12,13,16,0.88)" : "rgba(255,255,255,0.92)";
     ctx.strokeText(f.text, f.x, f.y);
     ctx.fillStyle = f.color;
     ctx.fillText(f.text, f.x, f.y);
@@ -1977,10 +2321,37 @@ function draw(){
 
   drawPlayer(dark);
 
+  /* Wave announcement banner */
+  if (waveBanner.t > 0) {
+    const a = clamp(waveBanner.t < 0.45 ? waveBanner.t / 0.45 : (waveBanner.t > 1.7 ? (2.1 - waveBanner.t) / 0.4 : 1), 0, 1);
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.textAlign = "center";
+    ctx.font = "700 28px \"Instrument Serif\", Georgia, serif";
+    ctx.fillStyle = dark ? "#f5f5f7" : "#141416";
+    ctx.fillText(waveBanner.text, W / 2, H * 0.34);
+    ctx.font = "600 12px \"Geist Mono\", ui-monospace, monospace";
+    ctx.fillStyle = dark ? "#60a5fa" : "#1d4ed8";
+    ctx.fillText(waveBanner.sub, W / 2, H * 0.34 + 26);
+    ctx.restore();
+  }
+
+  /* Atmospheric edge vignettes for slow-mo / low life */
+  if (slowT > 0) {
+    const vg = ctx.createRadialGradient(W/2, H/2, W*0.25, W/2, H/2, W*0.75);
+    vg.addColorStop(0, "rgba(56,189,248,0)");
+    vg.addColorStop(1, "rgba(56,189,248,0.18)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  }
+  if (state === "playing" && lives === 1) {
+    const p = 0.08 + 0.08 * Math.sin(performance.now() / 160);
+    const vg = ctx.createRadialGradient(W/2, H/2, W*0.25, W/2, H/2, W*0.78);
+    vg.addColorStop(0, "rgba(220,38,38,0)");
+    vg.addColorStop(1, "rgba(220,38,38," + p.toFixed(3) + ")");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  }
   if (winFlash > 0) {
-    ctx.fillStyle = dark
-      ? "rgba(255,255,255," + (winFlash * 0.22).toFixed(3) + ")"
-      : "rgba(35,112,190," + (winFlash * 0.18).toFixed(3) + ")";
+    ctx.fillStyle = "rgba(255,255,255," + (winFlash * 0.28).toFixed(3) + ")";
     ctx.fillRect(0, 0, W, H);
   }
   ctx.restore();
@@ -1988,70 +2359,74 @@ function draw(){
 
 function drawPlayer(dark){
   const x = player.x, y = player.y, w = player.w, h = player.h;
+  const d = DIFFS[difficulty];
   ctx.save();
   ctx.translate(x, y);
 
-  /* Minimal circular match progress ring */
+  /* Magnet aura */
+  if (magnetT > 0) {
+    ctx.beginPath();
+    ctx.arc(0, 0, 74 + Math.sin(performance.now() / 120) * 5, 0, Math.PI * 2);
+    ctx.strokeStyle = dark ? "rgba(167,139,250,0.45)" : "rgba(109,40,217,0.3)";
+    ctx.setLineDash([6, 6]); ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  /* Shield bubble */
+  if (shield) {
+    ctx.beginPath();
+    ctx.arc(0, 0, 62, 0, Math.PI * 2);
+    ctx.fillStyle = dark ? "rgba(251,191,36,0.10)" : "rgba(217,119,6,0.08)";
+    ctx.fill();
+    ctx.strokeStyle = dark ? "#fbbf24" : "#d97706";
+    ctx.lineWidth = 2.2; ctx.stroke();
+  }
+
+  /* Progress ring */
   ctx.beginPath();
   ctx.arc(0, 0, 56, 0, Math.PI * 2);
   ctx.strokeStyle = dark ? "rgba(255,255,255,0.10)" : "rgba(15,23,42,0.08)";
-  ctx.lineWidth = 4;
-  ctx.stroke();
-
+  ctx.lineWidth = 4; ctx.stroke();
   ctx.beginPath();
-  ctx.arc(0, 0, 56, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(match / 90, 0, 1));
+  ctx.arc(0, 0, 56, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(match / d.goal, 0, 1));
   ctx.strokeStyle = match >= 70 ? (dark ? "#34d399" : "#16a34a") : (dark ? "#60a5fa" : "#2370be");
-  ctx.lineCap = "round";
-  ctx.lineWidth = 4;
-  ctx.stroke();
+  ctx.lineCap = "round"; ctx.lineWidth = 4; ctx.stroke();
 
-  /* Resume body */
+  /* Resume sheet */
   ctx.rotate(player.tilt);
   const sq = player.squash > 0 ? Math.sin(player.squash / 0.18 * Math.PI) * 0.08 : 0;
   ctx.scale(1 + sq, 1 - sq);
-  const hurt = player.flash > 0 && Math.floor(performance.now() / 70) % 2 === 0;
+  const hurt = player.flash > 0 && Math.floor(performance.now() / 65) % 2 === 0;
+  const goldTrim = match >= 80 || combo >= 5;
 
-  ctx.shadowColor = hurt
-    ? "rgba(220,38,38,0.4)"
-    : (dark ? "rgba(0,0,0,0.55)" : "rgba(15,23,42,0.14)");
-  ctx.shadowBlur = hurt ? 20 : 14;
+  ctx.shadowColor = hurt ? "rgba(220,38,38,0.45)" : (goldTrim ? "rgba(245,158,11,0.38)" : (dark ? "rgba(0,0,0,0.55)" : "rgba(15,23,42,0.15)"));
+  ctx.shadowBlur = hurt || goldTrim ? 20 : 14;
   ctx.shadowOffsetY = 4;
-
-  rr(-w / 2, -h / 2, w, h, 8);
+  rr(-w/2, -h/2, w, h, 8);
   ctx.fillStyle = hurt ? (dark ? "#fecaca" : "#fee2e2") : "#ffffff";
   ctx.fill();
   ctx.shadowColor = "transparent";
-  ctx.strokeStyle = hurt ? "#dc2626" : (dark ? "rgba(255,255,255,0.2)" : "#171717");
-  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = hurt ? "#dc2626" : (goldTrim ? "#f59e0b" : (dark ? "rgba(255,255,255,0.22)" : "#141416"));
+  ctx.lineWidth = goldTrim ? 2.2 : 1.6;
   ctx.stroke();
 
-  /* Folded paper corner */
+  /* Corner fold */
   ctx.beginPath();
-  ctx.moveTo(w / 2 - 15, -h / 2);
-  ctx.lineTo(w / 2, -h / 2 + 15);
-  ctx.lineTo(w / 2 - 15, -h / 2 + 15);
-  ctx.closePath();
-  ctx.fillStyle = "#e5e7eb";
-  ctx.fill();
-  ctx.strokeStyle = hurt ? "#dc2626" : "#171717";
-  ctx.lineWidth = 1.1;
-  ctx.stroke();
+  ctx.moveTo(w/2-15, -h/2); ctx.lineTo(w/2, -h/2+15); ctx.lineTo(w/2-15, -h/2+15); ctx.closePath();
+  ctx.fillStyle = "#e5e7eb"; ctx.fill();
+  ctx.strokeStyle = hurt ? "#dc2626" : "#141416"; ctx.lineWidth = 1.1; ctx.stroke();
 
-  /* Header accent bar (cobalt/terracotta) */
-  ctx.fillStyle = "#2370be";
-  rr(-w / 2 + 9, -h / 2 + 10, 28, 6.5, 2.5);
-  ctx.fill();
+  /* Header accent bar */
+  ctx.fillStyle = goldTrim ? "#f59e0b" : "#2370be";
+  rr(-w/2+9, -h/2+10, 28, 6.5, 2.5); ctx.fill();
 
-  /* Simulated CV lines */
+  /* Lines */
   ctx.fillStyle = "#3f3f46";
   [25, 36, 47].forEach((dy, i) => {
-    rr(-w / 2 + 9, -h / 2 + dy, w - 18 - (i === 2 ? 16 : 0), 4, 2);
-    ctx.fill();
+    rr(-w/2+9, -h/2+dy, w-18-(i===2?16:0), 4, 2); ctx.fill();
   });
 
-  /* Cute ink face */
-  const ink = "#171717";
-  ctx.fillStyle = ink;
+  /* Face + cool sunglasses on hot combo / win */
+  const ink = "#141416";
   if (state === "lost") {
     ctx.strokeStyle = ink; ctx.lineWidth = 2.2; ctx.lineCap = "round";
     [[-10,16],[10,16]].forEach(e => {
@@ -2060,31 +2435,36 @@ function drawPlayer(dark){
       ctx.moveTo(e[0]+3.2, e[1]-3.2); ctx.lineTo(e[0]-3.2, e[1]+3.2);
       ctx.stroke();
     });
+  } else if (combo >= 5 || state === "won") {
+    ctx.fillStyle = "#141416";
+    rr(-19, 12, 16, 9, 2.5); ctx.fill();
+    rr(3, 12, 16, 9, 2.5); ctx.fill();
+    ctx.fillRect(-4, 14, 8, 2.4);
+    ctx.fillStyle = "rgba(255,255,255,0.45)";
+    ctx.fillRect(-16, 13.5, 4, 2); ctx.fillRect(6, 13.5, 4, 2);
   } else {
-    ctx.beginPath();
-    ctx.arc(-10, 16, 3, 0, Math.PI * 2);
-    ctx.arc(10, 16, 3, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillStyle = ink;
+    ctx.beginPath(); ctx.arc(-10, 16, 3, 0, Math.PI*2); ctx.arc(10, 16, 3, 0, Math.PI*2); ctx.fill();
   }
+
+  /* Sweat drop at 1 life */
+  if (state === "playing" && lives === 1) {
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath(); ctx.arc(-20, 12, 3, 0, Math.PI*2); ctx.fill();
+  }
+
+  /* Mouth */
   ctx.strokeStyle = ink; ctx.lineWidth = 2.1; ctx.lineCap = "round";
   ctx.beginPath();
-  if (state === "lost") ctx.arc(0, 32, 6.5, Math.PI * 1.15, Math.PI * 1.85);
-  else if (state === "won") ctx.arc(0, 20, 8, Math.PI * 0.1, Math.PI * 0.9);
-  else ctx.arc(0, 21.5, 7, Math.PI * 0.15, Math.PI * 0.85);
+  if (state === "lost") ctx.arc(0, 32, 6.5, Math.PI*1.15, Math.PI*1.85);
+  else if (state === "won" || combo >= 5) ctx.arc(0, 20, 8, Math.PI*0.1, Math.PI*0.9);
+  else ctx.arc(0, 21.5, 7, Math.PI*0.15, Math.PI*0.85);
   ctx.stroke();
 
-  if (state === "won") {
-    ctx.fillStyle = "rgba(216,118,82,0.5)";
-    ctx.beginPath();
-    ctx.arc(-17, 23, 4.5, 0, Math.PI * 2);
-    ctx.arc(17, 23, 4.5, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  ctx.fillStyle = "#171717";
-  ctx.font = "600 9.5px \"Geist Mono\", ui-monospace, monospace";
+  ctx.fillStyle = "#141416";
+  ctx.font = "700 9.5px \"Geist Mono\", ui-monospace, monospace";
   ctx.textAlign = "center";
-  ctx.fillText("CV", 0, h / 2 - 7);
+  ctx.fillText("CV", 0, h/2 - 7);
   ctx.restore();
 }
 
@@ -2101,14 +2481,17 @@ function frame(ts){
   requestAnimationFrame(frame);
 }
 
+/* ============ Inputs ============ */
 window.addEventListener("keydown", e => {
   const k = e.key;
   if (k === "ArrowLeft" || k === "a" || k === "A") { keys.left = true; e.preventDefault(); }
   if (k === "ArrowRight" || k === "d" || k === "D") { keys.right = true; e.preventDefault(); }
+  if (k === "Shift") { triggerDash(); e.preventDefault(); }
   if ((k === " " || k === "Enter") && state !== "playing") { startGame(); e.preventDefault(); }
   if (k === "p" || k === "P" || k === "Escape") { togglePause(); e.preventDefault(); }
   if (k === "m" || k === "M") { toggleSound(); }
   if (k === "t" || k === "T") { toggleTheme(); }
+  if (k === "r" || k === "R") { if (state !== "idle") startGame(); }
 });
 window.addEventListener("keyup", e => {
   if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
@@ -2121,8 +2504,16 @@ function pointerToX(e){
   const cx = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
   return (cx - r.left) / r.width * W;
 }
-let dragging = false;
-canvas.addEventListener("pointerdown", e => { dragging = true; player.tx = pointerToX(e); });
+let dragging = false, lastTap = 0;
+canvas.addEventListener("pointerdown", e => {
+  if (e.button === 2) { triggerDash(); return; }
+  const now = performance.now();
+  if (now - lastTap < 240 && state === "playing") triggerDash();
+  lastTap = now;
+  dragging = true;
+  player.tx = pointerToX(e);
+});
+canvas.addEventListener("contextmenu", e => e.preventDefault());
 canvas.addEventListener("pointermove", e => { if (dragging || e.pointerType === "mouse") player.tx = pointerToX(e); });
 window.addEventListener("pointerup", () => { dragging = false; });
 canvas.addEventListener("touchmove", e => { player.tx = pointerToX(e); e.preventDefault(); }, { passive: false });
@@ -2133,9 +2524,9 @@ requestAnimationFrame(frame);
 
 /* Debug/testing hook */
 window.__ATS = {
-  startGame, spawn, onCatch, generateJD, toggleTheme,
+  startGame, spawn, spawnLaser, onCatch, generateJD, triggerDash, toggleTheme,
   get state(){ return state; }, get match(){ return match; }, get lives(){ return lives; },
-  get jd(){ return jd; }, get items(){ return items; }, get stats(){ return stats; },
+  get score(){ return score; }, get jd(){ return jd; }, get items(){ return items; }, get stats(){ return stats; },
   setMatch(v){ match = v; }, setLives(v){ lives = v; }
 };
 </script>
